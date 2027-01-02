@@ -1,6 +1,6 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "./ajuda";
+import { abrirOpcoes, fixture } from "./ajuda";
 
 // Estados que o percurso das outras provas não abre: nomes de controlos (#528), o foco depois de remover uma linha (#528) ou de
 // pedir a geração (#543), alvos de toque (#564) e larguras (#540).
@@ -41,6 +41,7 @@ test("o seletor de desenhos, o sorteio e as linhas do cartaz passam no axe e o f
   page,
 }) => {
   await page.goto("/criar");
+  await abrirOpcoes(page);
   await page.getByTestId("galeria").locator("summary").click();
   await expect(page.getByTestId("galeria-previa")).toBeVisible();
   expect(await falhasDoAxe(page)).toEqual([]);
@@ -82,6 +83,7 @@ test("os ficheiros aceites são anunciados e gerar com o teclado não perde o fo
   page,
 }) => {
   await page.goto("/criar");
+  await abrirOpcoes(page);
   await page.getByTestId("upload-template").setInputFiles(fixture("template_exemplo.pdf"));
   await expect(page.getByTestId("estado-template")).toContainText("5 bilhetes");
   await expect(page.getByTestId("estado-template")).toHaveRole("status");

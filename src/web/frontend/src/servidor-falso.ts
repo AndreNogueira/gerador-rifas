@@ -325,6 +325,13 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_fich_teste: "pagina-de-teste",
     web_cartaz_hora_ex: "21h",
     web_fich_entrega: "Entrega - {nome}",
+    web_licencas: "Licenças",
+    web_a_seguir: "A seguir",
+    web_passo_feito: "Concluído",
+    web_falta_modelo: "Falta o modelo.",
+    web_falta_algarismos: "Faltam os algarismos.",
+    web_mais_opcoes: "Mais opções",
+    web_listas_partilha: "Listas e partilha",
     resumo_varios_papel:
       "{qtd} {qtd:número|números} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} {paginas:folha|folhas} de papel {papel} no total",
     web_galeria_exemplo_aviso:

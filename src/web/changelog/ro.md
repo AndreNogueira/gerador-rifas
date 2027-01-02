@@ -119,6 +119,8 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Tragere și autorizație:** ghidul și întrebările frecvente explică drand și amintesc că, în Portugalia, metoda trebuie convenită cu primăria înainte de vânzare.
 - **Cardul câștigătorului:** acceptă identificatorul loteriei, iar legendele se citesc bine în toate limbile.
 - **Panoul proprietarului:** obiectivele care se scriu acum nu se mai pierd, iar o scurtă cădere a bazei de date nu mai lasă goluri în statistici.
+- **Creare mai simplă a biletelor:** se vede esențialul; restul este la «Mai multe opțiuni» și «Liste și partajare», care se deschid singure când e nevoie. Fiecare pas încheiat are o bifă, vedeți ce lipsește pentru generare, iar după descărcare se propun foaia de control și tragerea.
+- **Mai puțină aglomerație sus:** comentariile și raportarea problemelor sunt în meniu, iar subsolul trimite la licențe.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.

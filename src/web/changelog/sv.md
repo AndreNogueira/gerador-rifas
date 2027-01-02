@@ -119,6 +119,8 @@
 - **Dragning och tillstånd:** guiden och vanliga frågor förklarar drand och påminner om att metoden i Portugal ska stämmas av med kommunen innan försäljningen.
 - **Vinnarkortet:** tar emot lotteriets identifierare, och bildtexterna går bra att läsa på alla språk.
 - **Ägarens panel:** målen som håller på att skrivas går inte längre förlorade, och ett kort databasavbrott lämnar inga hål i statistiken.
+- **Enklare att skapa lotter:** det viktigaste syns; resten finns under ”Fler alternativ” och ”Listor och delning”, som öppnas av sig själva vid behov. Varje klart steg bockas av, du ser vad som saknas och efter nedladdningen föreslås kontrollblad och dragning.
+- **Lugnare högst upp:** kommentarer och felrapporter finns i menyn och sidfoten länkar till licenserna.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.

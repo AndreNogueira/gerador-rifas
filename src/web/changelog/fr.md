@@ -119,6 +119,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Tirage et autorisation :** le guide et la FAQ expliquent drand et rappellent qu’au Portugal, la méthode doit être convenue avec la mairie avant la vente.
 - **Carte du gagnant :** accepte l’identifiant de la tombola, et les légendes se lisent bien dans toutes les langues.
 - **Tableau du propriétaire :** les objectifs en cours de saisie ne se perdent plus, et une courte panne de base de données ne laisse plus de trous dans les statistiques.
+- **Créer une tombola, plus simple :** l’essentiel est visible ; le reste est dans « Plus d’options » et « Listes et partage », qui s’ouvrent seuls au besoin. Chaque étape terminée est cochée, on indique ce qui manque pour générer et, après le téléchargement, la feuille de suivi et le tirage sont proposés.
+- **Moins d’encombrement en haut :** les commentaires et le signalement de problèmes passent dans le menu, et le pied de page renvoie aux licences.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.

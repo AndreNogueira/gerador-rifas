@@ -119,6 +119,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Sorteig i llicència:** la guia i les preguntes freqüents expliquen drand i recorden que, a Portugal, el mètode s’ha de pactar amb l’ajuntament abans de vendre.
 - **Targeta del guanyador:** accepta l’identificador de la rifa, i les llegendes es llegeixen bé en totes les llengües.
 - **Tauler del propietari:** els objectius que s’estan escrivint ja no es perden, i una caiguda curta de la base de dades ja no deixa forats a les estadístiques.
+- **Crear rifes, més senzill:** es veu l’essencial; la resta és a «Més opcions» i «Llistes i compartició», que s’obren sols quan cal. Cada pas completat porta una marca, s’indica què falta per generar i, després de baixar, es proposen el full de control i el sorteig.
+- **Menys soroll a dalt:** els comentaris i l’avís de problemes passen al menú, i el peu enllaça les llicències.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.

@@ -89,10 +89,15 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     );
   }
 
-  it("com espaço para tudo não há menu", async () => {
+  it("com espaço para tudo, no menu só ficam os comentários e o reportar problema (#573)", async () => {
     abrir();
     await screen.findByTestId("nav-aprender");
-    expect(screen.queryByTestId("nav-burger")).toBeNull();
+    expect(screen.queryByTestId("nav-comentarios")).toBeNull();
+    await userEvent.click(screen.getByTestId("nav-burger"));
+    expect(screen.getByTestId("burger-comentarios")).toHaveAttribute("href", "/comentarios");
+    expect(screen.getByTestId("burger-reportar")).toHaveAttribute("href", "/reportar-problema");
+    expect(screen.queryByTestId("burger-sobre")).toBeNull();
+    await userEvent.click(screen.getByTestId("nav-burger"));
     for (const id of [
       "nav-criar",
       "nav-ferramentas",
@@ -115,15 +120,15 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     const botao = await screen.findByTestId("nav-burger");
     expect(botao).toHaveAttribute("aria-label", "Menu");
     expect(botao).toHaveAttribute("aria-expanded", "false");
-    // «Comentários» e «Reportar problema» são os últimos a sair: ficam à vista
-    expect(screen.getByTestId("nav-comentarios")).toBeInTheDocument();
-    expect(screen.getByTestId("nav-reportar-problema")).toBeInTheDocument();
+    // «Criar» e «Partilhar» são dos últimos a sair
+    expect(screen.getByTestId("nav-criar")).toBeInTheDocument();
+    expect(screen.getByTestId("partilhar-abrir-topo")).toBeInTheDocument();
     for (const id of [
+      "nav-comentarios",
+      "nav-reportar-problema",
       "nav-aprender",
-      "nav-criar",
       "nav-ferramentas",
       "nav-sobre",
-      "partilhar-abrir-topo",
       "lingua",
       "visual",
       "tema",

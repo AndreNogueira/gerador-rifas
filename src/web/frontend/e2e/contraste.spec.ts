@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { abrirOpcoes } from "./ajuda";
 import { medirContraste } from "./ajuda-contraste";
 
 // M10: o contraste dos 14 temas medido a sério num browser (WCAG AA), em claro e em escuro, na página inicial (com a galeria aberta), no
@@ -69,6 +70,7 @@ for (const tema of TEMAS) {
       for (const caminho of PAGINAS) {
         await abrir(page, caminho, tema, modo);
         if (caminho === "/criar") {
+          await abrirOpcoes(page); // o que está recolhido (#571) também se mede
           await page.getByTestId("galeria").locator("summary").click();
           await expect(page.getByTestId("galeria-previa")).toBeVisible(); // a imagem desloca o resto da página: só se mede depois de chegar
         }
@@ -311,7 +313,6 @@ async function contrasteDoFoco(page: Page, seletor: string) {
 const SOBRE_A_FAIXA = [
   ".topo .marca",
   "[data-testid=nav-aprender]",
-  "[data-testid=nav-comentarios]",
   "[data-testid=partilhar-abrir-topo]",
   "[data-testid=lingua]",
   "[data-testid=nav-burger]",

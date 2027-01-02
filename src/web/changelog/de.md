@@ -119,6 +119,8 @@
 - **Ziehung und Genehmigung:** Anleitung und FAQ erklären drand und weisen darauf hin, dass in Portugal die Methode vor dem Verkauf mit der Gemeinde (câmara municipal) abzustimmen ist.
 - **Gewinnerkarte:** Sie akzeptiert die Kennung der Verlosung, und die Bildunterschriften sind in allen Sprachen gut lesbar.
 - **Besitzerbereich:** Die Ziele, die gerade eingetragen werden, gehen nicht mehr verloren, und ein kurzer Datenbankausfall hinterlässt keine Lücken mehr in der Statistik.
+- **Lose einfacher erstellen:** Sichtbar ist das Wesentliche; der Rest steckt unter „Weitere Optionen“ und „Listen und Teilen“ und öffnet sich bei Bedarf selbst. Erledigte Schritte bekommen ein Häkchen, es wird angezeigt, was zum Erzeugen fehlt, und nach dem Herunterladen werden Kontrollblatt und Ziehung vorgeschlagen.
+- **Weniger Unruhe oben:** Kommentare und Fehlermeldung sind im Menü, und die Fußzeile verlinkt die Lizenzen.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.

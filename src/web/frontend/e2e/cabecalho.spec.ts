@@ -38,8 +38,7 @@ test.describe("cabeçalho", () => {
       await page.setViewportSize({ width: largura, height: 800 });
       await page.goto("/");
       await expect(page.getByTestId("nav-criar")).toBeVisible();
-      await expect(page.getByTestId("nav-comentarios")).toBeVisible();
-      await expect(page.getByTestId("nav-reportar-problema")).toBeVisible();
+      await expect(page.getByTestId("nav-burger")).toBeVisible(); // «Comentários» e «Reportar problema» estão lá dentro (#573)
       const alturas = await page.evaluate(() =>
         [...document.querySelectorAll(".topo .marca, .topo .cluster")].map((e) => {
           const r = e.getBoundingClientRect();

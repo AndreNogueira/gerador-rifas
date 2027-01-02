@@ -119,6 +119,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Losowanie i zezwolenie:** przewodnik i najczęstsze pytania wyjaśniają drand i przypominają, że w Portugalii metodę trzeba uzgodnić z urzędem gminy przed sprzedażą.
 - **Karta zwycięzcy:** przyjmuje identyfikator loterii, a podpisy dobrze się czytają we wszystkich językach.
 - **Panel właściciela:** cele, które się wpisuje, już się nie gubią, a krótka awaria bazy danych nie zostawia dziur w statystykach.
+- **Łatwiejsze tworzenie losów:** widać to, co najważniejsze; reszta jest w „Więcej opcji” i „Listy i udostępnianie”, które otwierają się same, gdy trzeba. Ukończony krok ma ptaszek, widać, czego brakuje do wygenerowania, a po pobraniu podpowiadane są arkusz kontrolny i losowanie.
+- **Mniej zamieszania u góry:** komentarze i zgłoszenia problemów są w menu, a stopka prowadzi do licencji.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.

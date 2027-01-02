@@ -235,6 +235,10 @@ function Application() {
             <Ligacao para="/api-publica">API</Ligacao>
             <Ligacao para="/termos">{t("web_termos")}</Ligacao>
             <Ligacao para="/privacidade">{t("web_privacidade")}</Ligacao>
+            {/* um ficheiro de texto, não uma página: os avisos de licença ficam na língua original (#576) */}
+            <a href="/licencas.txt" data-testid="licencas">
+              {t("web_licencas")}
+            </a>
             {publico.contacto && <Ligacao para="/contacto">{t("web_contacto")}</Ligacao>}
             {publico.donativo_url && (
               <a href={publico.donativo_url} target="_blank" rel="noopener noreferrer" data-testid="donativo">

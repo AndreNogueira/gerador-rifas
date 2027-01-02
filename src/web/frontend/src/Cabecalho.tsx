@@ -98,7 +98,7 @@ const ORDEM: readonly ItemId[] = [
   "visual",
   "tema",
 ];
-/** A ordem em que saem do cabeçalho para o menu «hambúrguer» quando o ecrã estreita. «Comentários» e «Reportar problema» têm de se ver: saem quase por último. */
+/** A ordem em que saem do cabeçalho para o menu «hambúrguer» quando o ecrã estreita («Comentários» e «Reportar problema» já lá estão sempre: `SO_NO_MENU`). */
 export const SAI_PRIMEIRO: readonly ItemId[] = [
   "tema",
   "visual",
@@ -112,6 +112,8 @@ export const SAI_PRIMEIRO: readonly ItemId[] = [
   "comentarios",
   "donativo",
 ];
+/** Nunca estão no cabeçalho, sempre no menu «hambúrguer» (e no rodapé): no topo competiam com as ações principais (#573). */
+const SO_NO_MENU: readonly ItemId[] = ["comentarios", "reportar"];
 const FOLGA_ENTRE_ITENS = 8; // px: o `gap` do `.cluster`
 const LARGURA_DO_BURGER = 46; // px (44 mais o contorno)
 
@@ -385,7 +387,7 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
   const [ocultos, setOcultos] = useState<ItemId[]>([]);
   const [pedidos, setPedidos] = useState(0); // um contador: pedir uma nova medição (o medidor já está sempre lá, só se lê de novo)
   const remedir = useCallback(() => setPedidos((n) => n + 1), []);
-  const existentes = ORDEM.filter((id) => id !== "donativo" || donativoUrl);
+  const existentes = ORDEM.filter((id) => !SO_NO_MENU.includes(id) && (id !== "donativo" || donativoUrl));
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `existentes` só muda com o donativo, que já faz medir de novo
   useLayoutEffect(() => {
@@ -403,7 +405,9 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
     const larguras = new Map<ItemId, number>();
     for (const item of medidor.querySelectorAll<HTMLElement>("[data-item]"))
       larguras.set(item.dataset.item as ItemId, larguraPorExcesso(item));
-    setOcultos(el.clientWidth ? calcularOcultos(disponivel, larguras, existentes) : []);
+    // o botão do menu está sempre: o lugar dele sai à partida
+    const livre = disponivel - LARGURA_DO_BURGER - FOLGA_ENTRE_ITENS;
+    setOcultos(el.clientWidth ? calcularOcultos(livre, larguras, existentes) : []);
   }, [pedidos]);
 
   // volta a medir quando o espaço muda (largura da janela) ou o que se desenha muda (textos de outra língua, donativo, letras a carregar)
@@ -436,7 +440,8 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
   useEffect(() => fecharBurger(), [caminho, fecharBurger]);
 
   const visivel = (id: ItemId) => existentes.includes(id) && !ocultos.includes(id);
-  const escondido = (id: ItemId) => existentes.includes(id) && ocultos.includes(id);
+  const escondido = (id: ItemId) =>
+    SO_NO_MENU.includes(id) || (existentes.includes(id) && ocultos.includes(id));
   const item = (id: ItemId, filho: ReactNode) =>
     visivel(id) ? (
       <div className="item-cab" data-item={id} key={id}>
@@ -504,7 +509,6 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
   );
 
   const paginasVisiveis = PAGINAS.filter((p) => visivel(p.id));
-  const algumEscondido = ocultos.length > 0;
   // qual dos três grupos é o primeiro item do menu «hambúrguer» (para lhe tirar a margem/borda do topo)
   const primeiroGrupoEscondido = (["criar", "aprender", "ferramentas"] as const).find(escondido);
 
@@ -596,7 +600,7 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
         {item("lingua", seletorLingua)}
         {item("visual", seletorVisual)}
         {item("tema", seletorTema)}
-        {algumEscondido && (
+        {
           <div className="item-cab">
             <button
               type="button"
@@ -737,7 +741,7 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
               </ul>
             )}
           </div>
-        )}
+        }
       </div>
       {/* Mede as larguras reais de TODOS os itens (mesmo os que não cabem) para o `useLayoutEffect` acima decidir o que
           sai para o menu. Fica sempre invisível e fora do fluxo (`.cluster-medidor`, CSS em `_cabecalho.scss`): o

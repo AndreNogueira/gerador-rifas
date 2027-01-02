@@ -119,6 +119,8 @@
 - **Çekiliş ve izin:** kılavuz ve sık sorulan sorular drand'ı açıklar; Portekiz'de satıştan önce yöntemin belediye ile kararlaştırılması gerektiğini hatırlatır.
 - **Kazanan kartı:** çekiliş kimliğini kabul eder ve yazılar tüm dillerde iyi okunur.
 - **Sahip paneli:** yazılmakta olan hedefler artık kaybolmaz; veritabanındaki kısa bir kesinti istatistiklerde boşluk bırakmaz.
+- **Daha kolay bilet oluşturma:** yalnızca gerekli olanlar görünür; gerisi «Diğer seçenekler» ve «Listeler ve paylaşım» altında, gerektiğinde kendiliğinden açılır. Tamamlanan adımlar işaretlenir, üretmek için neyin eksik olduğu söylenir ve indirdikten sonra kontrol çizelgesi ile çekiliş önerilir.
+- **Üstte daha az kalabalık:** yorumlar ve sorun bildirme menüye taşındı; alt bilgide lisans bağlantısı var.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
