@@ -182,6 +182,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Accessibilitat i aspecte:** més contrast en alguns temes, opcions més fàcils de tocar al mòbil, millor ús amb lector de pantalla i teclat, i la pàgina ja no es desplaça de costat amb noms llargs als comentaris ni al Safari.
 - **Generador i QR:** els missatges d’error indiquen el límit correcte, s’avisa quan el nom de la rifa perd lletres a la pàgina del QR, un codi alterat ja no sembla confirmat, la galeria diu quants PDF surten i la previsualització es refà en tornar a carregar un disseny.
 - **Fitxers baixats:** el nom surt en la llengua del lloc.
+- **Llista de preus, calendari i editor:** amb dues mides ja no se superposa res, les hores i etiquetes es llegeixen millor, en hindi les pàgines s’obren sense error, una activitat nova comença en un dia que compta, cada pestanya desa la seva llista, l’enllaç antic deixa de sortir després de canviar res i a l’editor es pot escriure l’amplada, l’alçada i la mida de la lletra.
 
 ## 3.104.0 — 2026-12-04
 

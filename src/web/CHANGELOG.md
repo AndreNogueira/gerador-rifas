@@ -184,6 +184,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Acessibilidade e aspeto:** melhor contraste em alguns temas, opções mais fáceis de tocar no telemóvel, leitor de ecrã e teclado mais bem tratados, e a página já não anda para o lado com nomes compridos nos comentários nem no Safari.
 - **Gerador e QR:** as mensagens de erro dizem o limite certo, há aviso quando o nome da rifa perde letras na página do QR, um código alterado já não parece confirmado, a galeria diz quantos PDFs saem e a pré-visualização refaz-se ao recarregar um modelo.
 - **Ficheiros descarregados:** o nome sai na língua do site.
+- **Preçário, calendário e editor:** com dois tamanhos já nada se sobrepõe, as horas e os rótulos leem-se melhor, em hindi as páginas abrem sem erro, uma atividade nova começa num dia que conta, cada separador guarda o seu preçário, a ligação antiga deixa de aparecer depois de mudar e no editor já se escreve a largura, a altura e o tamanho da letra.
 
 ## 3.104.0 — 2026-12-04
 
