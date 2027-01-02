@@ -35,7 +35,19 @@ const ICONE_DO_PASSO: Record<number, NomeIcone> = {
 };
 
 /** Um passo é um bilhete: insígnia colorida com o ícone, o título, e o número do passo como o número do bilhete. */
-export function Cartao({ passo, titulo, children }: { passo: number; titulo: string; children: ReactNode }) {
+export function Cartao({
+  passo,
+  titulo,
+  feito = false,
+  children,
+}: {
+  passo: number;
+  titulo: string;
+  /** O passo está concluído: um visto (com o texto para quem não vê, #572). */
+  feito?: boolean;
+  children: ReactNode;
+}) {
+  const { t } = useI18n();
   return (
     <section className={`cartao passo passo-${passo}`} aria-label={titulo}>
       <h2>
@@ -43,6 +55,12 @@ export function Cartao({ passo, titulo, children }: { passo: number; titulo: str
           <Icone nome={ICONE_DO_PASSO[passo] ?? "bilhete"} tamanho={22} />
         </span>
         <span className="titulo-passo">{titulo}</span>
+        {feito && (
+          <span className="feito" data-testid={`feito-${passo}`}>
+            <span aria-hidden="true">✓</span>
+            <span className="so-leitores">{t("web_passo_feito")}</span>
+          </span>
+        )}
         <span className="numero" aria-hidden="true">
           {passo}
         </span>
@@ -189,7 +207,7 @@ export function CartaoTemplate({
   const ficheiro = sessao?.template;
   const folha = sessao?.info?.tem_folha ? calculo?.folha : null;
   return (
-    <Cartao passo={1} titulo={t("c1_titulo")}>
+    <Cartao passo={1} titulo={t("c1_titulo")} feito={ficheiro?.estado === "ok"}>
       {perdeuFicheiros && (
         <p role="alert" className="cor-aviso" data-testid="sessao-perdida">
           {t("web_sessao_expirada")}
@@ -421,7 +439,7 @@ export function CartaoAlgarismos({
       ? t("c2_titulo_sem_obrigatorio")
       : t("c2_titulo");
   return (
-    <Cartao passo={2} titulo={titulo}>
+    <Cartao passo={2} titulo={titulo} feito={ficheiro?.estado === "ok"}>
       <Carregar
         rotulo={`${t("escolher")}  (${t("c2_placeholder")})`}
         aceita=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
@@ -452,10 +470,13 @@ export function CartaoNumeros({
   campos,
   calculo,
   mudar,
+  pronto = false,
 }: {
   campos: Campos;
   calculo: Calculo | null;
   mudar: (c: keyof Campos, v: string) => void;
+  /** Há modelo e algarismos: só então este passo conta como concluído. */
+  pronto?: boolean;
 }) {
   const { t } = useI18n();
   const resumo = calculo?.resumo;
@@ -469,7 +490,7 @@ export function CartaoNumeros({
   const erroDe = (...campos: (keyof Campos)[]) =>
     mau && campos.includes(mau) && <ErroDoCampo id="erro-numeros">{resumo?.texto}</ErroDoCampo>;
   return (
-    <Cartao passo={3} titulo={t("c3_titulo")}>
+    <Cartao passo={3} titulo={t("c3_titulo")} feito={pronto && !!resumo && !resumo.campo}>
       <div className="linha">
         <label>
           {t("de")}
@@ -682,7 +703,7 @@ export function CartaoDestino({
 }) {
   const { t } = useI18n();
   return (
-    <Cartao passo={4} titulo={t("c4_titulo")}>
+    <Cartao passo={4} titulo={t("c4_titulo")} feito={!!campos.nome.trim()}>
       <label>
         {t("nome_ficheiros")}
         <input

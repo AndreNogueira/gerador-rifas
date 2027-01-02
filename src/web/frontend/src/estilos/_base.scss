@@ -280,6 +280,11 @@ button,
     box-shadow: none;
   }
 }
+// o visto de um passo concluído (#572): além da cor, o sinal e o texto para quem não vê
+.passo h2 .feito {
+  color: var(--ok);
+  font-weight: 800;
+}
 // não faz nada agora, mas continua a poder ter o foco do teclado (#543)
 button[aria-disabled="true"] {
   opacity: 0.45;

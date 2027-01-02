@@ -129,7 +129,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
                 </Ligacao>
               }
             />
-            <CartaoNumeros campos={campos} calculo={calculo} mudar={mudar} />
+            <CartaoNumeros campos={campos} calculo={calculo} mudar={mudar} pronto={!!s.sessao?.pronto} />
             <CartaoDestino
               campos={campos}
               mudar={mudar}
@@ -259,8 +259,10 @@ function Acoes({
   const gerar = async () => {
     if (!campos.nome.trim()) return aoFaltarNome(); // o servidor também o verifica
     tocou();
+    intervalo.current = [campos.inicio, campos.fim]; // o que se gera: a sugestão do fim fala destes, mesmo que depois se mude (#574)
     if (await s.pedirGerar(campos)) setPedi(true);
   };
+  const intervalo = useRef<[string, string] | null>(null);
   // foi esta pessoa que carregou em «Gerar PDFs» (e não uma geração que já vinha a correr): mostra-se-lhe o andamento e, no fim, os ficheiros
   const [pedi, setPedi] = useState(false);
   const barra = useRef<HTMLProgressElement>(null);
@@ -328,6 +330,12 @@ function Acoes({
           {t("limpar")}
         </button>
       </div>
+      {/* com o botão desativado diz-se porquê, logo por baixo (#572) */}
+      {!a_gerar && !sessao?.pronto && (
+        <p className="suave dica" data-testid="falta">
+          {t(sessao?.template.estado === "ok" ? "web_falta_algarismos" : "web_falta_modelo")}
+        </p>
+      )}
       {/* a barra só existe a gerar, por baixo dos botões: aparecer não empurra o que a pessoa está a carregar */}
       {a_gerar && (
         <progress ref={barra} value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
@@ -345,7 +353,19 @@ function Acoes({
           {t("web_erro_rede")}
         </p>
       )}
-      {entrega && <Entrega caixa={entregaEl} entrega={entrega} verso={campos.verso.trim() !== ""} />}
+      {entrega && (
+        <Entrega
+          caixa={entregaEl}
+          entrega={entrega}
+          verso={campos.verso.trim() !== ""}
+          intervalo={intervalo.current ?? [campos.inicio, campos.fim]}
+          aoPedirControlo={() =>
+            void correr("controlo", () =>
+              exportar(() => api.folhaDeControlo(campos), "pdf", "web_fich_controlo"),
+            )
+          }
+        />
+      )}
       {entrega && <Donativo url={donativoUrl} variante="cartao" />}
       {entrega && <Partilhar variante="cartao" />}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
@@ -452,8 +472,13 @@ function Entrega({
   entrega,
   caixa,
   verso,
+  intervalo: [de, ate],
+  aoPedirControlo,
 }: {
   entrega: NonNullable<Sessao["trabalho"]["entrega"]>;
+  /** «De» e «Até» do que se gerou: para a ligação do sorteio (#574). */
+  intervalo: [string, string];
+  aoPedirControlo: () => void;
   /** Há texto no verso: diz-se também para que lado se vira a folha. */
   verso: boolean;
   caixa: RefObject<HTMLDivElement | null>;
@@ -490,6 +515,24 @@ function Entrega({
           {t("web_verso_imprimir")}
         </p>
       )}
+      {/* o que vem depois de imprimir: vender e sortear (#574). Ligações, para «Descarregar» continuar em destaque */}
+      <p className="dica a-seguir" data-testid="a-seguir">
+        {t("web_a_seguir")}:{" "}
+        <button type="button" className="texto" onClick={aoPedirControlo} data-testid="a-seguir-controlo">
+          {t("web_folha_controlo")}
+        </button>
+        {" · "}
+        <Ligacao
+          para={
+            /^\d+$/.test(de.trim()) && /^\d+$/.test(ate.trim())
+              ? `/sorteio?de=${de.trim()}&ate=${ate.trim()}`
+              : "/sorteio"
+          }
+          data-testid="a-seguir-sorteio"
+        >
+          {t("web_sorteio")}
+        </Ligacao>
+      </p>
       {convidar && <ConviteComentario />}
     </div>
   );
