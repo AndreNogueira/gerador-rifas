@@ -42,6 +42,7 @@ const PAGINAS = [
   "/cartoes-de-bingo",
   "/folhas-de-organizacao",
   "/cartaz",
+  "/nao-existe", // uma página curta: o rodapé fica sobre o fundo do topo (#596)
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
