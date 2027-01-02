@@ -491,6 +491,53 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "Este código não corresponde a estes cartões. Confirme o código, o tipo e, se for com palavras, o tamanho e a lista tal como foi impressa.",
     err_cartela_texto:
       "«{car}» não é um texto válido para a cartela (comprido demais ou com uma letra que não sabemos escrever).",
+    web_grupos_opcao: "Equipas, pares e amigo secreto",
+    web_grupos_modo: "Tipo de sorteio",
+    web_grupos_equipas: "Equipas",
+    web_grupos_pares: "Pares",
+    web_grupos_amigo: "Amigo secreto",
+    web_grupos_quantas: "Quantas equipas",
+    web_grupos_equipa: "Equipa {n}",
+    web_grupos_par: "Par {n}",
+    web_grupos_impar: "Com um número ímpar de nomes, um dos grupos fica com três.",
+    web_grupos_repetidos:
+      "Nomes repetidos ({n}): {exemplos}. Cada nome entra uma só vez; se são pessoas diferentes, escreva-os de forma diferente.",
+    web_grupos_poucos: "São precisos pelo menos {n} nomes.",
+    web_grupos_muitos: "No amigo secreto entram no máximo {max} nomes.",
+    web_grupos_erro_equipas: "Escolha entre 2 e {max} equipas.",
+    web_grupos_regras: "Quem não pode calhar a quem (opcional)",
+    web_grupos_quem: "Quem oferece",
+    web_grupos_nao: "Não pode calhar a",
+    web_grupos_ambos: "Nem ao contrário",
+    web_grupos_juntar_regra: "Juntar regra",
+    web_grupos_regra: "{a} não pode calhar a {b}",
+    web_grupos_regra_ambos: "{a} e {b} não podem calhar um ao outro",
+    web_grupos_tirar_regra: "Tirar a regra: {regra}",
+    web_grupos_sem_dar:
+      "Não há sorteio possível: com estas regras, {nome} não pode oferecer a ninguém. Tire uma regra.",
+    web_grupos_sem_receber:
+      "Não há sorteio possível: com estas regras, ninguém pode oferecer a {nome}. Tire uma regra.",
+    web_grupos_sem_grupo:
+      "Não há sorteio possível: {quem} ({a}) só podem oferecer a {podem} ({b}), e não chega para todos. Tire uma regra.",
+    web_grupos_enviar:
+      "Sorteio feito. Envie a cada pessoa a sua ligação: aqui não se mostra quem calhou a quem.",
+    web_grupos_perde:
+      "Envie-as antes de sair: fechar ou recarregar a página apaga-as. Quem abrir a ligação de outra pessoa vê o resultado dela.",
+    web_grupos_mensagem: "{nome}, esta é a sua ligação do amigo secreto. Não a reencaminhe.",
+    web_grupos_para: "{nome}, esta ligação é só para si.",
+    web_grupos_ver: "Ver quem me calhou",
+    web_grupos_esconder: "Esconder",
+    web_grupos_calhou: "Calhou-lhe:",
+    web_grupos_estragada: "A ligação está incompleta ou foi alterada. Peça-a outra vez a quem organiza.",
+    web_grupos_novo: "Organizar outro sorteio",
+    web_grupos_acaso:
+      "Sorteio ao acaso, feito neste aparelho. Não tem código para o repetir: cada vez sai um diferente.",
+    web_grupos_copiar: "Copiar o resultado",
+    web_grupos_copiado: "Resultado copiado.",
+    web_grupos_passar: "Passe o computador a {nome}. Os outros não olham.",
+    web_grupos_seguinte: "Seguinte",
+    web_grupos_fim: "Já todos viram.",
+    web_grupos_ligacao: "Ligação de {nome} copiada.",
     web_mesas_titulo: "Mapa de mesas",
     web_mesas_h1: "Mapa de mesas para o jantar",
     web_mesas_intro:

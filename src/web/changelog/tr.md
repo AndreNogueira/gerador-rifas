@@ -68,6 +68,7 @@
 - **Numaralı bileklikler:** numaralı etiketlerde artık “Kâğıt bileklik” boyutu var (19 × 256 mm, A4 başına 10), yapıştırma ucu boş, numara görünürde.
 - **[Etkinlik listeleri](/folhas-de-organizacao):** katılım, görev ve “kim ne getiriyor” listelerini ekranda doldurun ya da boş yazdırın, A4 PDF olarak.
 - **Masa planı:** [masa planında](/mapa-de-mesas) adları yapıştırın, kişileri masalara dağıtın, planı ve listeyi yazdırın. Yer eksikse uyarır ve adlar cihazınızda kalır.
+- **Takımlar, eşler ve yılbaşı çekilişi:** [çekilişte](/sorteio) adları yapıştırıp takım veya eş oluşturun ya da kime kimin çıkmayacağına kural koyarak yılbaşı çekilişi yapın. Herkes kendi bağlantısını alır ve adlar sunucumuza gönderilmez.
 - **Telefon daveti ve takvim:** [şenlik afişinde](/cartaz) kare ya da dikey bir görsel ile Google, Apple veya Outlook takvimi için bir dosya indirin.
 - **Her bilette bir ad:** bir hesap tablosunu CSV olarak açın, sütunu ve konumu seçin: her satır bir bilet olur. Uzun adlar küçülür, fazla veya eksik satırlar bildirilir ve liste saklanmaz.
 

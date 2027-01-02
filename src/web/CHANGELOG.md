@@ -70,6 +70,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Pulseiras numeradas:** as etiquetas numeradas têm o tamanho «Pulseira de papel» (19 × 256 mm, 10 por folha A4), com a ponta da cola em branco e o número à vista.
 - **[Folhas de organização](/folhas-de-organizacao):** preencha no ecrã ou imprima em branco as listas de presenças, de tarefas e de quem leva o quê, num PDF em A4.
 - **Mapa de mesas:** no [mapa de mesas](/mapa-de-mesas), cole os nomes, distribua-os pelas mesas e imprima o mapa e a lista. Avisa quando faltam lugares, e os nomes ficam no seu aparelho.
+- **Equipas, pares e amigo secreto:** no [sorteio](/sorteio), cole os nomes e forme equipas ou pares, ou faça o amigo secreto com regras de quem não pode calhar a quem. Cada pessoa recebe a sua ligação, e os nomes não vão para o nosso servidor.
 - **Convite para o telemóvel e agenda:** no [cartaz da festa](/cartaz), descarregue uma imagem quadrada ou vertical e um ficheiro para a agenda do Google, da Apple ou do Outlook.
 - **Um nome em cada bilhete:** abra uma folha de cálculo em CSV e escolha a coluna e a posição: cada linha dá um bilhete. Os nomes compridos encolhem, as linhas a mais ou a menos são avisadas e a lista não é guardada.
 

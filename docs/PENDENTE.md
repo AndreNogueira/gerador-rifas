@@ -34,6 +34,7 @@ a fase:
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeo do **comprovativo do bilhete em imagem** (#508), só do site, e o registo `comprovativo` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está no fim deste documento. Na app Windows não existe (a mensagem para o comprador, B11.7, também não) | #508 |
 | Vídeo do **mapa de mesas** (#518), só do site, e o registo `mesas` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #518 |
+| Vídeo de **equipas, pares e amigo secreto** (#519), site, e o registo `grupos` em `core/tutorial.py::FUNCIONALIDADES`; a janela `app/extras.py::Grupos` falta provar num Windows com ecrã (`teste_extras.py`) e gravar | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está no fim deste documento; a de Windows está por escrever | #519 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
@@ -639,6 +640,32 @@ em `core/tutorial.py`.
       await legenda(page, T("Mude alguém de mesa quando quiser", "Move anyone to another table"), 2400);
       await ir(page, page.getByTestId("mesas-imprimir"));
       await legenda(page, T("No fim, imprima o mapa e a lista", "Then print the plan and the list"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo das equipas, pares e amigo secreto (#519), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS` no mesmo commit que os vídeos `web_grupos_pt.mp4`/`web_grupos_en.mp4` e que a `Funcionalidade("grupos", …)` do comentário
+em `core/tutorial.py`.
+
+```ts
+  {
+    id: "grupos",
+    caminho: "/sorteio?grupos",
+    rodar: async (page, T) => {
+      await legenda(page, T("Equipas, pares e amigo secreto", "Teams, pairs and Secret Santa"), 2000);
+      await escrever(page, page.getByTestId("grupos-lista"), "Ana\nRui\nEva\nJoão\nMarta\nPedro");
+      await clicar(page, page.getByTestId("grupos-sortear"));
+      await ir(page, page.getByTestId("grupos-saida"));
+      await legenda(page, T("No amigo secreto, cada pessoa recebe a sua ligação", "In Secret Santa, each person gets their own link"), 2400);
+      await clicar(page, page.getByTestId("grupos-amigo"));
+      await page.getByTestId("regra-quem").selectOption("Ana");
+      await page.getByTestId("regra-nao").selectOption("Rui");
+      await clicar(page, page.getByTestId("regra-juntar"));
+      await clicar(page, page.getByTestId("grupos-sortear"));
+      await ir(page, page.getByTestId("amigo-lista"));
+      await legenda(page, T("Aqui não se vê quem calhou a quem", "Who drew whom is never shown here"), 2600);
     },
   },
 ```

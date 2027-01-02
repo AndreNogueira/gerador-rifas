@@ -1745,6 +1745,83 @@ body:has(.incorporado)::before {
   }
 }
 
+// amigo secreto, equipas e pares (#519)
+.sorteio.grupos {
+  button,
+  select,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 44px;
+  }
+  textarea,
+  select {
+    width: 100%;
+    min-width: 0;
+  }
+  label:not(.opcao) {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  fieldset {
+    display: grid;
+    gap: 8px;
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .grupos-regras li,
+  .amigo-lista li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    > span {
+      flex: 1 1 10rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    button {
+      max-width: 100%;
+    }
+  }
+  .grupos-regras li button {
+    min-width: 44px;
+  }
+  .amigo-lista {
+    display: grid;
+    gap: 12px;
+  }
+  .grupos-saida {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+
+    > li {
+      min-width: 0;
+      padding: 12px;
+      border: var(--borda) solid var(--linha);
+      border-radius: var(--raio-c);
+      overflow-wrap: anywhere;
+    }
+  }
+  .amigo-calhou {
+    font-size: 2rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  // sobre a cor dos campos: no cinzento do cartão do tema Janela 98 o aviso não chegava a 4,5:1
+  .cor-aviso {
+    padding: 8px 12px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    background: var(--campo);
+  }
+}
+
 .mesas-impressao {
   display: none;
 }

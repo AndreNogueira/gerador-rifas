@@ -68,6 +68,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Polseres numerades:** les etiquetes numerades tenen la mida «Polsera de paper» (19 × 256 mm, 10 per full A4), amb l'extrem de la cola en blanc i el número a la vista.
 - **[Llistes d'organització](/folhas-de-organizacao):** ompliu a la pantalla o imprimiu en blanc les llistes d'assistència, de tasques i «qui porta què», en PDF A4.
 - **Plànol de taules:** al [plànol de taules](/mapa-de-mesas), enganxeu els noms, repartiu-los per les taules i imprimiu el plànol i la llista. Avisa quan falten places, i els noms es queden al vostre dispositiu.
+- **Equips, parelles i amic invisible:** al [sorteig](/sorteio), enganxeu els noms i formeu equips o parelles, o feu l’amic invisible amb regles sobre a qui no li pot tocar qui. Cadascú rep el seu enllaç i els noms no van al nostre servidor.
 - **Invitació per al mòbil i agenda:** al [cartell de la festa](/cartaz), baixeu una imatge quadrada o vertical i un fitxer per a l'agenda de Google, Apple o Outlook.
 - **Un nom a cada butlleta:** obriu un full de càlcul en CSV i trieu la columna i la posició: cada fila dona una butlleta. Els noms llargs s'encongeixen, s'avisa de les files de més o de menys i la llista no es desa.
 

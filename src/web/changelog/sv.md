@@ -68,6 +68,7 @@
 - **Numrerade armband:** de numrerade etiketterna har nu storleken ”Pappersarmband” (19 × 256 mm, 10 per A4-ark), med tom klisterände och väl synligt nummer.
 - **[Listor för festen](/folhas-de-organizacao):** fyll i på skärmen, eller skriv ut tomma, listor för närvaro, uppgifter och ”vem tar med vad” som A4-pdf.
 - **Bordsplacering:** klistra in namnen i [bordsplaceringen](/mapa-de-mesas), fördela dem på borden och skriv ut planen och listan. Den varnar när platser saknas, och namnen stannar på din enhet.
+- **Lag, par och hemlig julklapp:** klistra in namnen i [lottningen](/sorteio) och bilda lag eller par, eller lotta hemlig julklapp med regler för vem som inte får dra vem. Var och en får sin länk och namnen skickas inte till vår server.
 - **Inbjudan för mobilen och kalender:** i [festaffischen](/cartaz) kan du ladda ner en kvadratisk eller stående bild och en fil för Googles, Apples eller Outlooks kalender.
 - **Ett namn på varje lott:** öppna ett kalkylblad som CSV och välj kolumn och läge: varje rad blir en lott. Långa namn krymper, du får veta om det är för många eller för få rader och listan sparas inte.
 

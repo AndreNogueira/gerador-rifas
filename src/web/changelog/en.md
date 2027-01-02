@@ -68,6 +68,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Numbered wristbands:** numbered labels now have a “Paper wristband” size (19 × 256 mm, 10 per A4 sheet), with the glue end left blank and the number in plain view.
 - **[Party sign-up sheets](/folhas-de-organizacao):** fill in on screen, or print blank, attendance, task and “who brings what” lists as an A4 PDF.
 - **Table plan:** on the [table plan](/mapa-de-mesas), paste the names, place people at tables and print the plan and the list. It warns you when seats are missing, and names stay on your device.
+- **Teams, pairs and Secret Santa:** in the [draw](/sorteio), paste the names and make teams or pairs, or run a Secret Santa with rules about who must not draw whom. Each person gets their own link, and the names are not sent to our server.
 - **Phone invitation and calendar:** on the [party poster](/cartaz), download a square or vertical image and a file for Google, Apple or Outlook calendars.
 - **A name on each ticket:** open a spreadsheet as CSV and choose the column and the position: each row makes one ticket. Long names shrink, you are told about rows left over or missing, and the list is not stored.
 

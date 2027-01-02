@@ -68,6 +68,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Gelang bernomor:** label bernomor kini punya ukuran “Gelang kertas” (19 × 256 mm, 10 per lembar A4), dengan ujung lem kosong dan nomor yang mudah dilihat.
 - **[Daftar untuk acara](/folhas-de-organizacao):** isi di layar atau cetak kosong daftar hadir, tugas, dan “siapa membawa apa” sebagai PDF A4.
 - **Denah meja:** di [denah meja](/mapa-de-mesas), tempel nama, bagi ke meja-meja, lalu cetak denah dan daftarnya. Ada peringatan saat kursi kurang, dan nama tetap di perangkat Anda.
+- **Tim, pasangan, dan Secret Santa:** di [undian](/sorteio), tempel nama lalu bentuk tim atau pasangan, atau adakan Secret Santa dengan aturan siapa tidak boleh mendapat siapa. Tiap orang menerima tautannya sendiri dan nama tidak dikirim ke server kami.
 - **Undangan ponsel dan kalender:** di [poster acara](/cartaz), unduh gambar persegi atau vertikal serta berkas untuk kalender Google, Apple, atau Outlook.
 - **Nama di setiap tiket:** buka lembar kerja dalam format CSV, lalu pilih kolom dan posisinya: setiap baris menjadi satu tiket. Nama panjang mengecil, baris yang lebih atau kurang diberitahukan, dan daftarnya tidak disimpan.
 

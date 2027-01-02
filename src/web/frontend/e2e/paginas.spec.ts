@@ -274,6 +274,57 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("nomes-resultado").locator("li")).toHaveText(["Eva", "Bruno", "Filipe"]);
   });
 
+  test("amigo secreto: cada pessoa vê o seu par pela ligação, quem organiza não vê nenhum e nada sai do browser (#519)", async ({
+    page,
+  }) => {
+    const nomes = ["Ana", "Bruno", "Carla", "Diogo", "Eva"];
+    const pedidos: string[] = [];
+    const ligacoes: string[] = [];
+    await page.exposeFunction("guardarLigacao", (t: string) => {
+      ligacoes.push(t);
+    });
+    await page.addInitScript(() => {
+      const guardar = (window as unknown as { guardarLigacao: (t: string) => Promise<void> }).guardarLigacao;
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: guardar } });
+    });
+    await page.goto("/sorteio?grupos");
+    page.on("request", (r) => pedidos.push(`${r.method()} ${r.url()} ${r.postData() ?? ""}`));
+    await page.getByTestId("grupos-lista").fill(nomes.join("\n"));
+    await page.getByTestId("grupos-amigo").check();
+    await page.getByTestId("regra-quem").selectOption("Ana");
+    await page.getByTestId("regra-nao").selectOption("Bruno");
+    await page.getByTestId("regra-juntar").click();
+    await page.getByTestId("grupos-sortear").click();
+    const botoes = page.getByTestId("amigo-copiar");
+    await expect(botoes).toHaveCount(5);
+    await expect(page.getByTestId("grupos-saida")).toHaveCount(0);
+    for (let i = 0; i < 5; i++) {
+      await botoes.nth(i).click();
+      await expect.poll(() => ligacoes.length).toBe(i + 1);
+      await page.getByRole("dialog").getByRole("button").click();
+    }
+    // só o tamanho do ecrã (`/api/ecra`, em todas as páginas) sai por POST
+    const indevidos = () =>
+      pedidos.filter(
+        (p) => nomes.some((n) => p.includes(n)) || (!p.startsWith("GET") && !p.includes("/api/ecra ")),
+      );
+    expect(indevidos()).toEqual([]);
+    const calhou: string[] = [];
+    for (const [i, ligacao] of ligacoes.entries()) {
+      await page.goto("/");
+      await page.goto(ligacao);
+      await expect(page.getByTestId("amigo-para")).toContainText(nomes[i] as string);
+      await expect(page.getByTestId("amigo-resultado")).toBeEmpty();
+      await page.getByTestId("amigo-ver").click();
+      calhou.push((await page.locator(".amigo-calhou").textContent()) as string);
+    }
+    expect([...calhou].sort()).toEqual(nomes);
+    expect(calhou.every((a, i) => a !== nomes[i])).toBe(true);
+    expect(calhou[0]).not.toBe("Bruno");
+    expect(calhou[1]).not.toBe("Ana");
+    expect(indevidos()).toEqual([]);
+  });
+
   test("a calculadora de rentabilidade: lucro, ponto de equilíbrio e aviso de prejuízo, tudo ao vivo", async ({
     page,
   }) => {

@@ -175,6 +175,29 @@ for (const tema of TEMAS) {
             falhas.push(
               `${caminho} (nomes)  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
             );
+          // equipas, pares e amigo secreto (#519): as equipas, a lista das ligações com os avisos e o que vê quem abre a sua
+          await page.goto("/sorteio?grupos");
+          await page.getByTestId("grupos-lista").fill("Ana\nBruno\nCarla\nDiogo\nana");
+          await page.getByTestId("grupos-sortear").press("Enter"); // sem o rato por cima
+          await expect(page.getByTestId("grupos-saida")).toBeVisible();
+          const equipas = await medirContraste(page);
+          await page.getByTestId("grupos-amigo").check();
+          await page.getByTestId("regra-quem").selectOption("Ana");
+          await page.getByTestId("regra-nao").selectOption("Bruno");
+          await page.getByTestId("regra-juntar").press("Enter");
+          await page.getByTestId("grupos-sortear").press("Enter");
+          await expect(page.getByTestId("amigo-lista")).toBeVisible();
+          const amigo = await medirContraste(page);
+          await page.goto("/");
+          await page.goto("/sorteio?amigo#amigo=QW5hCkJydW5v.00000000");
+          await expect(page.getByTestId("amigo-estragada")).toBeVisible();
+          const estragada = await medirContraste(page, "section.grupos"); // o rodapé de uma página curta mede-se mal na risografia
+          medidos += equipas.medidos + amigo.medidos + estragada.medidos;
+          for (const [onde, medida] of Object.entries({ equipas, amigo, estragada }))
+            for (const f of medida.falhas)
+              falhas.push(
+                `${caminho} (${onde})  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
+              );
         }
         if (caminho === "/criar") {
           // o seletor de desenhos aberto: o painel é uma superfície nova do tema (com uma opção ativa e outra escolhida)

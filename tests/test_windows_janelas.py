@@ -102,6 +102,39 @@ def test_sortear_nomes_da_o_mesmo_que_o_site_e_tira_quem_saiu(mundo):
     assert len(j._apurados().nomes) == 6
 
 
+def test_grupos_equipas_regras_e_amigo_secreto_um_de_cada_vez(mundo):
+    """#519."""
+    mundo.app._abrir_extra("grupos", mundo.X.Grupos)
+    j = mundo.app.w_extras["grupos"]
+    saida = []
+    j._mostrar = saida.append
+    j.usar_lista("Ana\nBruno\nCarla\nDiogo\nana")
+    assert "ana" in j.l_lista.cget("text")
+    j.sortear()
+    assert all(n in saida[-1] for n in ("Ana", "Bruno", "Carla", "Diogo")) and saida[-1].count("\n") == 1
+    j.v_modo.set("amigo")
+    for nao in ("Bruno", "Carla", "Diogo"):
+        j.v_quem.set("Ana")
+        j.v_nao.set(nao)
+        j.juntar_regra()
+    j.sortear()
+    assert "Ana" in j.l_estado.cget("text") and not j.pares                          # impossível: explica-se
+    j.limpar_regras()
+    j.v_quem.set("Ana")
+    j.v_nao.set("Bruno")
+    j.juntar_regra()
+    j.sortear()
+    pares = list(j.pares)
+    assert sorted(a for _, a in pares) == ["Ana", "Bruno", "Carla", "Diogo"] and all(q != a for q, a in pares)
+    assert ("Ana", "Bruno") not in pares and ("Bruno", "Ana") not in pares
+    for quem, a in pares:
+        assert quem in saida[-1] and a not in saida[-1].replace(quem, "")           # a passagem não mostra o par
+        j.ver()
+        assert a in saida[-1]
+        j.seguinte()
+    assert not j.pares and j.b_ver.cget("state") == "disabled"
+
+
 def test_sair_da_app_pergunta_pelas_janelas_alteradas(mundo):
     mundo.abrir("cartaz")
     j = mundo.abrir("precario")
