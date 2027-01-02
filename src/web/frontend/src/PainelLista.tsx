@@ -34,8 +34,8 @@ export const SEM_LISTA: ListaAberta = {
 /** Os intervalos que se mostram de uma lista; os números todos estão no ficheiro «só números». */
 const MAX_A_VISTA = 500;
 
-const descarregar = (numeros: readonly number[]) =>
-  guardarBlob(new Blob([canonica(numeros)], { type: "text/plain" }), "numeros.txt");
+const descarregar = (numeros: readonly number[], nome: string) =>
+  guardarBlob(new Blob([canonica(numeros)], { type: "text/plain" }), `${nome}.txt`);
 
 /** A quantidade e a impressão digital de uma lista: com elas, qualquer pessoa confirma que lista entrou, sem ver nomes. */
 export function Prova({ prova, testid }: { prova: ProvaDaLista; testid: string }) {
@@ -60,7 +60,12 @@ export function Prova({ prova, testid }: { prova: ProvaDaLista; testid: string }
 export function DescarregarNumeros({ numeros, testid }: { numeros: readonly number[]; testid: string }) {
   const { t } = useI18n();
   return (
-    <button type="button" className="secundario" onClick={() => descarregar(numeros)} data-testid={testid}>
+    <button
+      type="button"
+      className="secundario"
+      onClick={() => descarregar(numeros, t("web_fich_numeros"))}
+      data-testid={testid}
+    >
       {t("web_sorteio_lista_descarregar")}
     </button>
   );

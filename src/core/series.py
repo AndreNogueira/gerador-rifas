@@ -202,7 +202,7 @@ def validar_extras(tr: Trabalho) -> None:
     if len(tr.saltar) > MAX_SALTAR or any(b < a for a, b in tr.saltar):
         raise ErroRifas("err_saltar")
     if tr.saltar and not quantos(tr.inicio, tr.fim, tr.saltar, tr.passo):
-        raise ErroRifas("err_intervalo")                               # os saltos comem o intervalo todo
+        raise ErroRifas("err_saltar_tudo")                             # os saltos comem o intervalo todo
 
 
 @dataclass

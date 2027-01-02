@@ -180,6 +180,8 @@
 - **Windows uygulamasında fiyat listesi (sonraki sürüm):** bir dosya açmak veya başka bir etkinlik seçmek artık çalışmanızı sormadan silmez.
 - **Metinler:** Brezilya Portekizcesi, Rusça, Lehçe ve Ukraynaca teslim etiketleri ve kılavuzun taşma payı hakkında söylediği düzeltildi.
 - **Erişilebilirlik ve görünüm:** bazı temalarda daha iyi kontrast, telefonda daha kolay dokunulan seçenekler, ekran okuyucu ve klavye için daha iyi destek; ayrıca sayfa artık yorumlardaki uzun adlarla veya Safari'de yana kaymıyor.
+- **Oluşturucu ve QR:** hata iletileri doğru sınırı söylüyor, çekiliş adı QR sayfasında harf kaybedince uyarılıyorsunuz, değiştirilmiş bir kod artık onaylanmış gibi görünmüyor, galeri kaç PDF çıkacağını söylüyor ve bir şablonu yeniden yükleyince önizleme yenileniyor.
+- **İndirilen dosyalar:** ad, sitenin dilinde geliyor.
 
 ## 3.104.0 — 2026-12-04
 

@@ -130,10 +130,15 @@ def test_resumo_erros_e_a_ordem():
 
 
 def test_resumo_nao_chama_validar():
-    # o resumo nao valida o nome, os algarismos nem inicio < 0: so o intervalo e o maximo
-    texto, aviso = pedido.resumo_do_pedido(_tr(nome="", digitos=99, inicio=-5, fim=4), 5, True)
+    # o resumo nao valida o nome nem inicio < 0: so o intervalo, os algarismos e o maximo
+    texto, aviso = pedido.resumo_do_pedido(_tr(nome="", inicio=-5, fim=4), 5, True)
     assert texto == "10 números · 1 PDF com 2 páginas" and not aviso
-    assert erro_de(core.validar, _tr(nome="", digitos=99, inicio=-5, fim=4), 5)[1] == "err_nome"
+    assert erro_de(core.validar, _tr(nome="", inicio=-5, fim=4), 5)[1] == "err_nome"
+
+
+@pytest.mark.parametrize("digitos", [0, 13, 20])
+def test_o_resumo_avisa_dos_algarismos_fora_dos_limites(digitos):
+    assert erro_de(pedido.resumo_do_pedido, _tr(digitos=digitos), 5, True) == ("ErroRifas", "err_digitos", {"max": 12})
 
 
 def test_resumo_um_numero_so():

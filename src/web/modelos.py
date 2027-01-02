@@ -140,6 +140,7 @@ class FolhaInfo(BaseModel):
     aviso: bool = False
     erro: bool = False
     n: int = 0                     # rifas por folha escolhidas
+    campo: str = ""                # o campo a corrigir («margem» ou «porfolha»), quando `erro`
     maximo: int = 0
 
 
@@ -168,6 +169,7 @@ class Calculo(BaseModel):
     resumo: Resumo
     receita: Receita = Receita()
     lista: ListaInfo | None = None
+    qr_aviso: str = ""             # o nome da rifa perde letras na pagina do QR (#555)
     confirmar: str = ""            # texto a confirmar antes de gerar (muitas rifas por folha, linhas a mais ou a menos), vazio se nao e preciso
 
 

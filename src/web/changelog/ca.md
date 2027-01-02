@@ -180,6 +180,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Llista de preus a l’app de Windows (pròxima versió):** obrir un fitxer o triar una altra ocasió ja no esborra la feina sense preguntar.
 - **Textos:** corregits el portuguès del Brasil, les etiquetes de recollida en rus, polonès i ucraïnès i el que diu el tutorial sobre el sagnat.
 - **Accessibilitat i aspecte:** més contrast en alguns temes, opcions més fàcils de tocar al mòbil, millor ús amb lector de pantalla i teclat, i la pàgina ja no es desplaça de costat amb noms llargs als comentaris ni al Safari.
+- **Generador i QR:** els missatges d’error indiquen el límit correcte, s’avisa quan el nom de la rifa perd lletres a la pàgina del QR, un codi alterat ja no sembla confirmat, la galeria diu quants PDF surten i la previsualització es refà en tornar a carregar un disseny.
+- **Fitxers baixats:** el nom surt en la llengua del lloc.
 
 ## 3.104.0 — 2026-12-04
 

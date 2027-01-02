@@ -705,11 +705,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     }
   };
 
-  const descarregar = async (fazer: (p: PedidoPrecario) => Promise<Blob>, nome: string) => {
+  const descarregar = async (fazer: (p: PedidoPrecario) => Promise<Blob>, nome: string, ficheiro: string) => {
     if (!pedido || irAoPrecoMau()) return;
     await correr(nome, async () => {
       try {
-        guardarBlob(await fazer(pedido), nome);
+        guardarBlob(await fazer(pedido), ficheiro);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }
@@ -1237,7 +1237,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               data-testid="precario-pdf"
               disabled={e.linhas.length === 0}
               {...estado("precario.pdf")}
-              onClick={() => void descarregar(api.precarioPdf, "precario.pdf")}
+              onClick={() =>
+                void descarregar(api.precarioPdf, "precario.pdf", `${t("web_fich_precario")}.pdf`)
+              }
             >
               {t("web_precario_pdf")}
             </button>
@@ -1247,7 +1249,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               data-testid="precario-imagem"
               disabled={e.linhas.length === 0}
               {...estado("precario.png")}
-              onClick={() => void descarregar(api.precarioImagem, "precario.png")}
+              onClick={() =>
+                void descarregar(api.precarioImagem, "precario.png", `${t("web_fich_precario")}.png`)
+              }
             >
               {t("web_precario_imagem")}
             </button>

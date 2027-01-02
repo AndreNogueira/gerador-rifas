@@ -14,17 +14,17 @@ type Tipo = PedidoOrganizacao["tipo"];
 const TIPOS = [
   {
     id: "presencas",
-    ficheiro: "presencas.pdf",
+    ficheiro: "web_fich_presencas",
     colunas: ["web_org_col_funcao", "web_org_col_nome", "web_org_col_hora"],
   },
   {
     id: "tarefas",
-    ficheiro: "tarefas.pdf",
+    ficheiro: "web_fich_tarefas",
     colunas: ["web_org_col_tarefa", "web_org_col_quem", "web_org_col_quando"],
   },
   {
     id: "leva",
-    ficheiro: "quem-leva-o-que.pdf",
+    ficheiro: "web_fich_quem_leva",
     colunas: ["web_org_col_coisa", "web_org_col_quem", "web_org_col_quantidade"],
   },
 ] as const;
@@ -113,7 +113,7 @@ export function FolhasOrganizacao() {
     correr(em_branco ? "branco" : "pdf", async () => {
       try {
         const p = { ...pedido, em_branco, linhas: em_branco ? [] : linhas };
-        guardarBlob(await api.organizacaoPdf(p), folha.ficheiro);
+        guardarBlob(await api.organizacaoPdf(p), `${t(folha.ficheiro)}.pdf`);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }

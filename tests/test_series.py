@@ -103,7 +103,7 @@ def test_os_numeros_saltados_nao_entram_e_os_nomes_usam_o_1_e_o_ultimo_impressos
 
 
 def test_validacao_dos_extras():
-    assert erro_de(series.planear_partes, _t(fim=3, saltar=((1, 3),)), 5)[1] == "err_intervalo"       # os saltos comem tudo
+    assert erro_de(series.planear_partes, _t(fim=3, saltar=((1, 3),)), 5)[1] == "err_saltar_tudo"     # os saltos comem tudo
     assert erro_de(core.planear, _t(fim=9, prefixos=("A1",)), 5)[1] == "err_prefixo"
     assert erro_de(core.planear, _t(fim=9, prefixos=("A-", "A.")), 5)[1] == "err_prefixo"             # o mesmo nome de ficheiro
     assert erro_de(core.planear, _t(fim=9, saltar=((5, 2),)), 5)[1] == "err_saltar"
@@ -131,7 +131,7 @@ def test_resumo_com_series_e_saltos():
     assert r(prefixos="A-, B-", modo="unico")[0] == "24 números · 2 PDFs · 6 páginas no total"           # um PDF por serie
     assert r(saltar="1-2", max_ficheiro="10")[0] == "10 números · 1 PDF · 2 páginas no total"
     assert r(modo="unico")[0] == "12 números · 1 PDF com 3 páginas"                                        # sem extras, igual a sempre
-    assert erro_de(pedido.resumo_do_pedido, pedido.trabalho_de_campos(**_campos(fim="3", saltar="1-3")), 5, True)[1] == "err_intervalo"
+    assert erro_de(pedido.resumo_do_pedido, pedido.trabalho_de_campos(**_campos(fim="3", saltar="1-3")), 5, True)[1] == "err_saltar_tudo"
 
 
 # ------------------------------------------------------------------ gerar a serio

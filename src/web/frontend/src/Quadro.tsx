@@ -400,12 +400,12 @@ export function Quadro() {
   const guardarFicheiro = () =>
     guardarBlob(
       new Blob([paraTexto(q)], { type: "application/json" }),
-      `${nomeSeguro(q.titulo) || "quadro-de-numeros"}.json`,
+      `${nomeSeguro(q.titulo) || t("web_fich_quadro")}.json`,
     );
   const guardarCsv = () =>
     guardarBlob(
       new Blob([paraCsv(q, t("web_csv_cabecalho"), t("web_quadro_ocupado"))], { type: "text/csv" }),
-      `${nomeSeguro(q.titulo) || "quadro-de-numeros"}.csv`,
+      `${nomeSeguro(q.titulo) || t("web_fich_quadro")}.csv`,
     );
   const abrir = async (f: File) => {
     let novo: Dados;

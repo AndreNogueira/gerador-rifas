@@ -287,6 +287,7 @@ def calcular(info, c: Campos, lg: str, linhas: int = 0) -> Calculo:
     """O painel da folha e o resumo do pedido para o que esta escrito (o que a app Windows mostrava a cada tecla). `linhas`: as da lista de textos, se ha uma."""
     folha, disp, tr_ = None, None, None
     receita = Receita(exemplo=pedido.exemplo_de_preco(lg))
+    qr_aviso = ""
     with i18n.com_lingua(lg):
         if escolha_folha.tem_folha(info):
             try:
@@ -295,12 +296,15 @@ def calcular(info, c: Campos, lg: str, linhas: int = 0) -> Calculo:
                 texto, aviso = escolha_folha.texto_da_folha(disp, esc.acima)
                 folha = FolhaInfo(texto=texto, aviso=aviso, n=disp.n, maximo=disp.maximo)
             except core.ErroRifas as e:
-                folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True)
+                folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True, campo=getattr(e, "onde", "") or "")
         try:
             tr_, campo = trabalho_dos_campos(c), ""
             com_qr = c.qr == "1" and info is not None and escolha_folha.tem_folha(info)
             if com_qr:
                 core.qr.identificador_limpo(c.qr_id)                    # um identificador mal escrito avisa-se logo
+                if core.qr.perde_letras(c.nome):
+                    fica = core.qr.evento_limpo(c.nome)
+                    qr_aviso = i18n.traduzir("web_qr_nome_cortado", lg, nome=fica) if fica else i18n.traduzir("web_qr_nome_vazio", lg)
             n = pedido.rifas_por_pagina(disp, info)
             texto, aviso = pedido.resumo_do_pedido(tr_, n, tem_template=info is not None, papel=disp.papel if disp is not None else "")
             if core.series.contar(tr_) > config.max_numeros():          # avisa-se logo, nao so ao carregar em «Gerar»
@@ -331,4 +335,4 @@ def calcular(info, c: Campos, lg: str, linhas: int = 0) -> Calculo:
     if disp is not None and disp.n > core.AVISO_POR_PAGINA:
         confirmar = i18n.traduzir("conf_muitas", lg, n=disp.n, w=f"{disp.celula.width / core.MM:.0f}", h=f"{disp.celula.height / core.MM:.0f}")
     confirmar = "\n\n".join(x for x in (lista.texto if lista else "", confirmar) if x)
-    return Calculo(folha=folha, resumo=resumo, receita=receita, lista=lista, confirmar=confirmar)
+    return Calculo(folha=folha, resumo=resumo, receita=receita, lista=lista, confirmar=confirmar, qr_aviso=qr_aviso)

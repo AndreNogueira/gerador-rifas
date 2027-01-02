@@ -182,6 +182,8 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Preçário na app Windows (próxima versão):** abrir um ficheiro ou escolher outra ocasião já não apaga o trabalho sem perguntar.
 - **Textos:** corrigidos o português do Brasil, as senhas de levantamento em russo, polaco e ucraniano e o que o tutorial diz da sangria.
 - **Acessibilidade e aspeto:** melhor contraste em alguns temas, opções mais fáceis de tocar no telemóvel, leitor de ecrã e teclado mais bem tratados, e a página já não anda para o lado com nomes compridos nos comentários nem no Safari.
+- **Gerador e QR:** as mensagens de erro dizem o limite certo, há aviso quando o nome da rifa perde letras na página do QR, um código alterado já não parece confirmado, a galeria diz quantos PDFs saem e a pré-visualização refaz-se ao recarregar um modelo.
+- **Ficheiros descarregados:** o nome sai na língua do site.
 
 ## 3.104.0 — 2026-12-04
 

@@ -181,12 +181,12 @@ export function Cartaz() {
   const mudarLinha = (i: number, v: string) =>
     setP((x) => ({ ...x, linhas: x.linhas.map((l, k) => (k === i ? v : l)) }));
 
-  const descarregar = async (fazer: (p: PedidoCartaz) => Promise<Blob>, nome: string) => {
+  const descarregar = async (fazer: (p: PedidoCartaz) => Promise<Blob>, nome: string, ficheiro: string) => {
     // com tudo por escrever sai a festa de exemplo: só com a pessoa avisada
     if (vazio && !(await confirmar(t("web_cartaz_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
     await correr(nome, async () => {
       try {
-        guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
+        guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), ficheiro);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }
@@ -213,7 +213,7 @@ export function Cartaz() {
     await correr("cartaz.ics", async () => {
       try {
         const pedido = { ...p, ...desvios(data, inicio, p.hora_fim ?? "") }; // sem as imagens: a agenda não as leva
-        guardarBlob(await api.cartazAgenda(pedido), "cartaz.ics");
+        guardarBlob(await api.cartazAgenda(pedido), `${t("web_fich_cartaz")}.ics`);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }
@@ -348,7 +348,7 @@ export function Cartaz() {
                     <input
                       data-testid={`cartaz-programa-${i}-hora`}
                       maxLength={limites.hora}
-                      placeholder="21h"
+                      placeholder={t("web_cartaz_hora_ex")}
                       value={item.hora}
                       onChange={(ev) => mudarItem(i, { hora: ev.target.value })}
                     />
@@ -601,7 +601,13 @@ export function Cartaz() {
                 data-testid={`cartaz-${forma}`}
                 disabled={(!!erro && !semRede) || faltaTitulo}
                 {...estado(`cartaz-${forma}.png`)}
-                onClick={() => void descarregar((x) => api.cartazPng(x, forma), `cartaz-${forma}.png`)}
+                onClick={() =>
+                  void descarregar(
+                    (x) => api.cartazPng(x, forma),
+                    `cartaz-${forma}.png`,
+                    `${t("web_fich_cartaz")}-${t(`web_fich_${forma}`)}.png`,
+                  )
+                }
               >
                 {t(`web_imagem_${forma}`)}
               </button>
@@ -614,7 +620,7 @@ export function Cartaz() {
               data-testid="cartaz-pdf"
               disabled={(!!erro && !semRede) || faltaTitulo}
               {...estado("cartaz.pdf")}
-              onClick={() => void descarregar(api.cartazPdf, "cartaz.pdf")}
+              onClick={() => void descarregar(api.cartazPdf, "cartaz.pdf", `${t("web_fich_cartaz")}.pdf`)}
             >
               {t("web_precario_pdf")}
             </button>
@@ -624,7 +630,7 @@ export function Cartaz() {
               data-testid="cartaz-png"
               disabled={(!!erro && !semRede) || faltaTitulo}
               {...estado("cartaz.png")}
-              onClick={() => void descarregar(api.cartazPng, "cartaz.png")}
+              onClick={() => void descarregar(api.cartazPng, "cartaz.png", `${t("web_fich_cartaz")}.png`)}
             >
               {t("web_precario_imagem")}
             </button>

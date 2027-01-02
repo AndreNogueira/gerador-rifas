@@ -76,6 +76,12 @@ def evento_limpo(nome: str) -> str:
     return " ".join(ascii_.split())[:MAX_EVENTO].strip()
 
 
+def perde_letras(nome: str) -> bool:
+    """O nome tem letras ou algarismos que `evento_limpo` tira por nao terem forma em ASCII (grego, cirilico, chines...): avisa-se quem escreve (#555).
+    Cortar no tamanho maximo nao conta."""
+    return any(c.isalnum() and not evento_limpo(c) for c in nome)
+
+
 def _b32(dados: bytes) -> str:
     return base64.b32encode(dados).decode("ascii").rstrip("=")
 

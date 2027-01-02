@@ -180,6 +180,8 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Lista de precios en la app de Windows (próxima versión):** abrir un archivo o elegir otra ocasión ya no borra el trabajo sin preguntar.
 - **Textos:** corregidos el portugués de Brasil, las etiquetas de recogida en ruso, polaco y ucraniano, y lo que dice el tutorial sobre el sangrado.
 - **Accesibilidad y aspecto:** mejor contraste en algunos temas, opciones más fáciles de tocar en el móvil, mejor uso con lector de pantalla y teclado, y la página ya no se desplaza de lado con nombres largos en los comentarios ni en Safari.
+- **Generador y QR:** los mensajes de error indican el límite correcto, se avisa cuando el nombre de la rifa pierde letras en la página del QR, un código alterado ya no parece confirmado, la galería dice cuántos PDF salen y la vista previa se rehace al volver a cargar un diseño.
+- **Archivos descargados:** el nombre sale en el idioma del sitio.
 
 ## 3.104.0 — 2026-12-04
 
