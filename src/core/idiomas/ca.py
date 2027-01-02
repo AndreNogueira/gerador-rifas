@@ -186,6 +186,8 @@ T = {
     "err_prefixo": "El prefix només pot tenir lletres, espais, punt, guionet o barra (fins a {max} caràcters, sense xifres). Per a diverses sèries, separeu-les amb comes (com a màxim {series}). Les sèries han de ser diferents entre elles (A i a compten com la mateixa).",
     "err_sufixo": "El sufix només pot tenir lletres, espais, punt, guionet o barra (fins a {max} caràcters, sense xifres).",
     "err_passo": "«De quant en quant»: escriviu un nombre enter de l'1 al {max}.",
+    "web_qr_nome_cortado": 'A la pàgina del QR el nom de la rifa només admet lletres llatines: s’hi veurà «{nome}».',
+    "web_qr_nome_vazio": 'A la pàgina del QR el nom de la rifa només admet lletres llatines: amb aquest nom no se’n veurà cap.',
     "err_entre": '«{campo}» ha de ser un nombre entre {min} i {max}.',
     "err_minimo": '«{campo}» ha de ser almenys {min}.',
     "err_saltar_tudo": 'Els números que se salten treuen tots els números de l’interval.',

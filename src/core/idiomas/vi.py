@@ -186,6 +186,8 @@ T = {
     "err_prefixo": "Tiền tố chỉ được chứa chữ cái, dấu cách, dấu chấm, dấu gạch ngang hoặc dấu gạch chéo (tối đa {max} ký tự, không có chữ số). Với nhiều sê-ri, hãy ngăn cách bằng dấu phẩy (tối đa {series}). Các sê-ri phải khác nhau (A và a được tính là một).",
     "err_sufixo": "Hậu tố chỉ được chứa chữ cái, dấu cách, dấu chấm, dấu gạch ngang hoặc dấu gạch chéo (tối đa {max} ký tự, không có chữ số).",
     "err_passo": "“Bước số”: nhập một số nguyên từ 1 đến {max}.",
+    "web_qr_nome_cortado": 'Trên trang QR, tên buổi xổ số chỉ nhận chữ cái Latinh: sẽ hiển thị “{nome}”.',
+    "web_qr_nome_vazio": 'Trên trang QR, tên buổi xổ số chỉ nhận chữ cái Latinh: với tên này sẽ không hiển thị gì.',
     "err_entre": '“{campo}” phải là số từ {min} đến {max}.',
     "err_minimo": '“{campo}” phải ít nhất là {min}.',
     "err_saltar_tudo": 'Các số bỏ qua đã loại hết mọi số trong khoảng.',

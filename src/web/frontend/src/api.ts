@@ -180,6 +180,8 @@ export interface FolhaInfo {
 }
 export interface Calculo {
   folha: FolhaInfo | null;
+  /** o nome da rifa perde letras na página do QR (#555) */
+  qr_aviso?: string;
   /** `campo`: o que tem de ser corrigido (o texto diz porquê); vazio = nenhum. */
   resumo: { texto: string; aviso: boolean; max_ativo: boolean; campo: keyof Campos | "" };
   /** Quanto se angaria se todos os bilhetes forem vendidos (`texto`), porque não se percebeu o preço (`erro`), e um preço de `exemplo`. */

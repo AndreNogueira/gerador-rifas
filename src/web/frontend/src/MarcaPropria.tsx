@@ -20,9 +20,12 @@ const POSICOES = [
 export function MarcaPropria({
   campos,
   mudar,
+  qrAviso = "",
 }: {
   campos: Campos;
   mudar: (c: keyof Campos, v: string) => void;
+  /** O nome da rifa perde letras na página do QR (#555). */
+  qrAviso?: string;
 }) {
   const { t } = useI18n();
   const s = useSessao();
@@ -158,6 +161,11 @@ export function MarcaPropria({
                 />
                 {t("web_qr")}
               </label>
+              {campos.qr === "1" && qrAviso && (
+                <p className="cor-aviso" role="status" data-testid="qr-aviso">
+                  {qrAviso}
+                </p>
+              )}
               {campos.qr === "1" && (
                 <>
                   <div className="linha extras">

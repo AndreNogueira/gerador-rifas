@@ -186,6 +186,8 @@ T = {
     "err_prefixo": "Awalan hanya boleh berisi huruf, spasi, titik, tanda hubung atau garis miring (hingga {max} karakter, tanpa angka). Untuk beberapa seri, pisahkan dengan koma (paling banyak {series}). Setiap seri harus berbeda (A dan a dianggap sama).",
     "err_sufixo": "Akhiran hanya boleh berisi huruf, spasi, titik, tanda hubung atau garis miring (hingga {max} karakter, tanpa angka).",
     "err_passo": "“Selisih nomor”: tulis bilangan bulat dari 1 sampai {max}.",
+    "web_qr_nome_cortado": 'Di halaman QR, nama undian hanya memuat huruf Latin: yang tampil “{nome}”.',
+    "web_qr_nome_vazio": 'Di halaman QR, nama undian hanya memuat huruf Latin: dengan nama ini tidak ada yang tampil.',
     "err_entre": '“{campo}” harus berupa angka dari {min} sampai {max}.',
     "err_minimo": '“{campo}” minimal {min}.',
     "err_saltar_tudo": 'Nomor yang dilewati membuang semua nomor dalam rentang.',

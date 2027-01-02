@@ -637,7 +637,7 @@ export function CartaoNumeros({
         {campos.verso.trim() && ` ${t("web_verso_imprimir")}`}
       </p>
       <NomesBilhetes calculo={calculo} mudarFim={(ate) => mudar("fim", ate)} />
-      <MarcaPropria campos={campos} mudar={mudar} />
+      <MarcaPropria campos={campos} mudar={mudar} qrAviso={calculo?.qr_aviso} />
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}
       </Estado>
