@@ -59,7 +59,13 @@ export function AdminErros({ intervalo }: { intervalo: string }) {
       </p>
       {falha && <p role="alert">Não foi possível carregar o livro de erros.</p>}
       {livro && (
-        <div className="tabela-rolavel">
+        <section
+          className="tabela-rolavel"
+          // com o teclado também se desloca (#542): o Safari não dá foco sozinho a uma zona rolável
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: zona rolável
+          tabIndex={0}
+          aria-label="Erros por assinatura"
+        >
           <table data-testid="admin-tabela-erros">
             <caption className="so-leitores">Erros por assinatura</caption>
             <thead>
@@ -99,7 +105,7 @@ export function AdminErros({ intervalo }: { intervalo: string }) {
               )}
             </tbody>
           </table>
-        </div>
+        </section>
       )}
     </section>
   );

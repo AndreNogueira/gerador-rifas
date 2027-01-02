@@ -179,6 +179,7 @@
 - **Bilder i affischen och redigeraren:** meddelandet om en nekad bild anger rätt gräns, och redigeraren går aldrig över 5 bilder.
 - **Prislistan i Windows-appen (nästa version):** att öppna en fil eller välja ett annat tillfälle raderar inte längre ditt arbete utan att fråga.
 - **Texter:** rättade är brasiliansk portugisiska, hämtningsetiketterna på ryska, polska och ukrainska och det guiden säger om utfall.
+- **Tillgänglighet och utseende:** bättre kontrast i vissa teman, val som är lättare att trycka på i mobilen, bättre stöd för skärmläsare och tangentbord, och sidan glider inte längre i sidled med långa namn i kommentarerna eller i Safari.
 
 ## 3.104.0 — 2026-12-04
 

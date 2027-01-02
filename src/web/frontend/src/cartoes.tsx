@@ -208,11 +208,11 @@ export function CartaoTemplate({
         aoEscolher={aoEscolher}
       />
       {ocupado === "template" ? (
-        <Estado cor="suave" testid="estado-template">
+        <Estado cor="suave" testid="estado-template" anunciar>
           {t("c1_analisar")}
         </Estado>
       ) : (
-        <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-template">
+        <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-template" anunciar>
           {ficheiro?.texto ?? t("web_c1_vazio")}
         </Estado>
       )}
@@ -422,11 +422,11 @@ export function CartaoAlgarismos({
         aoEscolher={aoEscolher}
       />
       {ocupado === "algarismos" ? (
-        <Estado cor="suave" testid="estado-algarismos">
+        <Estado cor="suave" testid="estado-algarismos" anunciar>
           {t("c2_analisar")}
         </Estado>
       ) : (
-        <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-algarismos">
+        <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-algarismos" anunciar>
           {nadaEnviado ? t("web_c2_galeria") : ficheiro?.texto}
         </Estado>
       )}

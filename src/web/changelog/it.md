@@ -179,6 +179,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Immagini nel manifesto e nell’editor:** il messaggio di un’immagine rifiutata indica il limite giusto, e l’editor non supera mai le 5 immagini.
 - **Listino nell’app Windows (prossima versione):** aprire un file o scegliere un’altra occasione non cancella più il lavoro senza chiedere.
 - **Testi:** corretti il portoghese del Brasile, le etichette di ritiro in russo, polacco e ucraino e ciò che il tutorial dice dell’abbondanza.
+- **Accessibilità e aspetto:** contrasto migliore in alcuni temi, opzioni più facili da toccare sul telefono, lettore di schermo e tastiera gestiti meglio, e la pagina non scorre più di lato con nomi lunghi nei commenti né in Safari.
 
 ## 3.104.0 — 2026-12-04
 

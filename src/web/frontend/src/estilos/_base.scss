@@ -268,7 +268,7 @@ button,
 
   &:hover:not(:disabled) {
     transform: var(--botao-hover);
-    filter: saturate(1.15) brightness(1.04);
+    filter: var(--botao-realce);
     box-shadow: var(--botao-anel), var(--botao-sombra-hover);
   }
   &:active:not(:disabled) {
@@ -279,6 +279,11 @@ button,
     cursor: not-allowed;
     box-shadow: none;
   }
+}
+// não faz nada agora, mas continua a poder ter o foco do teclado (#543)
+button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 // o pedido deste botão está a correr (`useUmPedidoPorBotao`): uma barra em baixo, por cima do botão, para a largura não mudar
 button[aria-busy="true"] {
@@ -304,7 +309,8 @@ button.secundario,
   box-shadow: var(--botao-anel), var(--botao-sec-sombra);
 
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--destaque) 10%, var(--cartao));
+    filter: none; // o realce é o fundo: um filtro mexia também no contraste do texto
+    background: color-mix(in srgb, var(--destaque) 7%, var(--cartao));
     box-shadow: var(--botao-anel), var(--botao-sec-sombra);
   }
 }
@@ -316,7 +322,8 @@ button.texto {
   box-shadow: none;
 
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--destaque) 12%, transparent);
+    filter: none;
+    background: color-mix(in srgb, var(--destaque) 7%, transparent);
     box-shadow: none;
   }
 }

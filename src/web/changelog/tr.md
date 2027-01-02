@@ -179,6 +179,7 @@
 - **Afiş ve düzenleyicideki görseller:** reddedilen görselin iletisi doğru sınırı söyler ve düzenleyici 5 görseli asla aşmaz.
 - **Windows uygulamasında fiyat listesi (sonraki sürüm):** bir dosya açmak veya başka bir etkinlik seçmek artık çalışmanızı sormadan silmez.
 - **Metinler:** Brezilya Portekizcesi, Rusça, Lehçe ve Ukraynaca teslim etiketleri ve kılavuzun taşma payı hakkında söylediği düzeltildi.
+- **Erişilebilirlik ve görünüm:** bazı temalarda daha iyi kontrast, telefonda daha kolay dokunulan seçenekler, ekran okuyucu ve klavye için daha iyi destek; ayrıca sayfa artık yorumlardaki uzun adlarla veya Safari'de yana kaymıyor.
 
 ## 3.104.0 — 2026-12-04
 

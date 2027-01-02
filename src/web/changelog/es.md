@@ -179,6 +179,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Imágenes en el cartel y en el editor:** el mensaje de una imagen rechazada indica el límite correcto, y el editor nunca pasa de 5 imágenes.
 - **Lista de precios en la app de Windows (próxima versión):** abrir un archivo o elegir otra ocasión ya no borra el trabajo sin preguntar.
 - **Textos:** corregidos el portugués de Brasil, las etiquetas de recogida en ruso, polaco y ucraniano, y lo que dice el tutorial sobre el sangrado.
+- **Accesibilidad y aspecto:** mejor contraste en algunos temas, opciones más fáciles de tocar en el móvil, mejor uso con lector de pantalla y teclado, y la página ya no se desplaza de lado con nombres largos en los comentarios ni en Safari.
 
 ## 3.104.0 — 2026-12-04
 

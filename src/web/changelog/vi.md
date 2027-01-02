@@ -179,6 +179,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Ảnh trong áp phích và trình chỉnh sửa:** thông báo khi ảnh bị từ chối nêu đúng giới hạn, và trình chỉnh sửa không bao giờ vượt quá 5 ảnh.
 - **Bảng giá trong ứng dụng Windows (phiên bản tới):** mở file hoặc chọn dịp khác không còn xóa công việc mà không hỏi.
 - **Văn bản:** đã sửa tiếng Bồ Đào Nha Brazil, nhãn nhận hàng bằng tiếng Nga, Ba Lan và Ukraina, và phần hướng dẫn nói về tràn lề.
+- **Trợ năng và giao diện:** tương phản tốt hơn ở một số chủ đề, các lựa chọn dễ chạm hơn trên điện thoại, hỗ trợ trình đọc màn hình và bàn phím tốt hơn, và trang không còn trượt ngang vì tên dài trong bình luận hay trên Safari.
 
 ## 3.104.0 — 2026-12-04
 

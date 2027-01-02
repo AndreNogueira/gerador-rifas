@@ -337,7 +337,13 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
         >
           <h2 id="evolucao-registos-t">Registos diários</h2>
           <p className="explica">Os destaques acima, um dia por linha, do mais recente para o mais antigo.</p>
-          <div className="tabela-rolavel">
+          <section
+            className="tabela-rolavel"
+            // com o teclado também se desloca (#542): o Safari não dá foco sozinho a uma zona rolável
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: zona rolável
+            tabIndex={0}
+            aria-label="Registos diários"
+          >
             <table data-testid="evolucao-tabela-registos">
               <caption className="so-leitores">Registos diários</caption>
               <thead>
@@ -370,7 +376,7 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
                 )}
               </tbody>
             </table>
-          </div>
+          </section>
           {totalPaginas > 1 && (
             <div className="botoes paginacao" data-testid="evolucao-tabela-paginacao">
               <button

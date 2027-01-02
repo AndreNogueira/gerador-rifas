@@ -179,6 +179,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Images in the poster and the editor:** the message for a rejected image gives the right limit, and the editor never goes over 5 images.
 - **Price list in the Windows app (next version):** opening a file or choosing another occasion no longer erases your work without asking.
 - **Texts:** corrected the Brazilian Portuguese, the pick-up tickets in Russian, Polish and Ukrainian, and what the tutorial says about bleed.
+- **Accessibility and appearance:** better contrast in some themes, options that are easier to tap on phones, better screen reader and keyboard support, and the page no longer scrolls sideways with long names in comments or in Safari.
 
 ## 3.104.0 — 2026-12-04
 

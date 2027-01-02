@@ -56,7 +56,13 @@ export function AdminAuditoria({ aoSairDaSessao }: { aoSairDaSessao: () => void 
               <b>{dados.total}</b> {dados.total === 1 ? "ação registada" : "ações registadas"}
               {dados.itens.length < dados.total && ` (as ${dados.itens.length} mais recentes)`}
             </p>
-            <div className="tabela-rolavel">
+            <section
+              className="tabela-rolavel"
+              // com o teclado também se desloca (#542): o Safari não dá foco sozinho a uma zona rolável
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: zona rolável
+              tabIndex={0}
+              aria-label="Registo de ações do painel"
+            >
               <table data-testid="admin-tabela-auditoria">
                 <caption className="so-leitores">Registo de ações do painel</caption>
                 <thead>
@@ -78,7 +84,7 @@ export function AdminAuditoria({ aoSairDaSessao }: { aoSairDaSessao: () => void 
                   ))}
                 </tbody>
               </table>
-            </div>
+            </section>
           </>
         ))}
     </section>
