@@ -280,6 +280,23 @@ button,
     box-shadow: none;
   }
 }
+// um grupo que começa fechado (#571)
+.recolhido {
+  min-width: 0;
+
+  > summary {
+    min-height: 2.75rem;
+    align-content: center;
+    cursor: pointer;
+    color: var(--destaque);
+    font-weight: 600;
+  }
+  > .recolhido-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
 // o visto de um passo concluído (#572): além da cor, o sinal e o texto para quem não vê
 .passo h2 .feito {
   color: var(--ok);

@@ -11,12 +11,13 @@ import {
 } from "./api";
 import { guardarBlob } from "./descarga";
 import { EtiquetasNumeradas } from "./EtiquetasNumeradas";
-import { MAX_VERSO, PAPEIS, PICOTADAS } from "./formulario";
+import { MAX_VERSO, PADRAO, PAPEIS, PICOTADAS } from "./formulario";
 import { Galeria } from "./Galeria";
 import { localeDe, useI18n } from "./i18n";
 import { Icone, type NomeIcone } from "./icones";
 import { MarcaPropria } from "./MarcaPropria";
 import { NomesBilhetes } from "./NomesBilhetes";
+import { Recolhido } from "./Recolhido";
 import { Ligacao } from "./rota";
 import type { Ocupado } from "./sessao";
 
@@ -466,17 +467,40 @@ export function CartaoAlgarismos({
   );
 }
 
+/** Os campos de «Números» que ficam em «Mais opções» (#571). */
+const OPCOES_AVANCADAS: readonly (keyof Campos)[] = [
+  "modo",
+  "max_ficheiro",
+  "prefixos",
+  "saltar",
+  "sufixo",
+  "passo",
+  "cor_serie",
+  "por_pilha",
+  "verso",
+  "cor_numeros",
+  "barras",
+  "assinatura",
+  "qr",
+  "logo_posicao",
+  "logo_tamanho",
+  "preco",
+];
+
 export function CartaoNumeros({
   campos,
   calculo,
   mudar,
   pronto = false,
+  temLista = false,
 }: {
   campos: Campos;
   calculo: Calculo | null;
   mudar: (c: keyof Campos, v: string) => void;
   /** Há modelo e algarismos: só então este passo conta como concluído. */
   pronto?: boolean;
+  /** Há uma lista de textos por bilhete ou um logótipo: as opções mostram-se. */
+  temLista?: boolean;
 }) {
   const { t } = useI18n();
   const resumo = calculo?.resumo;
@@ -487,6 +511,12 @@ export function CartaoNumeros({
     "aria-invalid": mau === campo,
     "aria-describedby": [dica, mau === campo ? "erro-numeros" : "resumo-numeros"].filter(Boolean).join(" "),
   });
+  const temOpcoes =
+    OPCOES_AVANCADAS.some((c) => campos[c] !== PADRAO[c]) ||
+    (!!mau && OPCOES_AVANCADAS.includes(mau)) ||
+    !!receita?.erro ||
+    !!calculo?.qr_aviso ||
+    temLista;
   const erroDe = (...campos: (keyof Campos)[]) =>
     mau && campos.includes(mau) && <ErroDoCampo id="erro-numeros">{resumo?.texto}</ErroDoCampo>;
   return (
@@ -524,167 +554,170 @@ export function CartaoNumeros({
         </label>
       </div>
       {erroDe("inicio", "fim", "digitos")}
-      <fieldset className="modo" data-testid="modo">
-        {(["varios", "unico"] as const).map((m) => (
-          <label key={m} className="opcao">
-            <input
-              type="radio"
-              name="modo"
-              value={m}
-              checked={campos.modo === m}
-              onChange={() => mudar("modo", m)}
-            />
-            {t(m === "varios" ? "modo_varios" : "modo_unico")}
-          </label>
-        ))}
-      </fieldset>
-      <label>
-        {t("max_ficheiro")}
-        <input
-          value={campos.max_ficheiro}
-          onChange={(e) => mudar("max_ficheiro", e.target.value)}
-          disabled={campos.modo !== "varios"}
-          inputMode="numeric"
-          data-testid="max-ficheiro"
-          {...estado("max_ficheiro")}
-        />
-      </label>
-      {erroDe("max_ficheiro")}
-      <div className="linha extras">
-        <label>
-          {t("web_prefixos")}
-          <input
-            value={campos.prefixos}
-            onChange={(e) => mudar("prefixos", e.target.value)}
-            placeholder="A-   /   A-, B-, C-"
-            maxLength={120}
-            autoComplete="off"
-            data-testid="prefixos"
-            {...estado("prefixos", "dica-prefixos")}
-          />
-        </label>
-        <label>
-          {t("web_saltar")}
-          <input
-            value={campos.saltar}
-            onChange={(e) => mudar("saltar", e.target.value)}
-            placeholder="13, 100-110"
-            maxLength={300}
-            autoComplete="off"
-            data-testid="saltar"
-            {...estado("saltar")}
-          />
-        </label>
-      </div>
-      {erroDe("prefixos", "saltar")}
-      <p className="suave dica" id="dica-prefixos">
-        {t("web_prefixos_dica")}
-      </p>
-      <div className="linha extras">
-        <label>
-          {t("web_sufixo")}
-          <input
-            value={campos.sufixo}
-            onChange={(e) => mudar("sufixo", e.target.value)}
-            placeholder="-A"
-            maxLength={20}
-            autoComplete="off"
-            data-testid="sufixo"
-            {...estado("sufixo", "dica-sufixo")}
-          />
-        </label>
-        <label>
-          {t("web_passo")}
-          <input
-            value={campos.passo}
-            onChange={(e) => mudar("passo", e.target.value)}
-            inputMode="numeric"
-            maxLength={20}
-            autoComplete="off"
-            data-testid="passo"
-            {...estado("passo", "dica-passo")}
-          />
-        </label>
-      </div>
-      {erroDe("sufixo", "passo")}
-      <p className="suave dica">
-        <span id="dica-sufixo">{t("web_sufixo_dica")}</span>{" "}
-        <span id="dica-passo">{t("web_passo_dica")}</span>
-      </p>
-      <label className="opcao">
-        <input
-          type="checkbox"
-          checked={campos.cor_serie === "1"}
-          onChange={(e) => mudar("cor_serie", e.target.checked ? "1" : "")}
-          data-testid="cor-serie"
-        />
-        {t("web_cor_serie")}
-      </label>
-      <fieldset className="modo" aria-describedby="dica-ordem" data-testid="ordem">
-        <legend>{t("web_ordem")}</legend>
-        {(["", "1"] as const).map((v) => (
-          <label key={v} className="opcao">
-            <input
-              type="radio"
-              name="ordem"
-              value={v}
-              checked={(campos.por_pilha === "1" ? "1" : "") === v}
-              onChange={() => mudar("por_pilha", v)}
-              data-testid={v ? "ordem-pilha" : "ordem-folha"}
-            />
-            {t(v ? "web_ordem_pilha" : "web_ordem_folha")}
-          </label>
-        ))}
-      </fieldset>
-      <p className="suave dica" id="dica-ordem">
-        {t("web_ordem_dica")}
-      </p>
-      <label>
-        {t("web_verso")}
-        <textarea
-          value={campos.verso}
-          onChange={(e) => mudar("verso", e.target.value)}
-          rows={3}
-          maxLength={MAX_VERSO}
-          autoComplete="off"
-          className="texto-verso"
-          data-testid="verso"
-          {...estado("verso", "dica-verso")}
-        />
-      </label>
-      {erroDe("verso")}
-      <p className="suave dica" id="dica-verso">
-        {t("web_verso_dica")}
-        {campos.verso.trim() && ` ${t("web_verso_imprimir")}`}
-      </p>
-      <NomesBilhetes calculo={calculo} mudarFim={(ate) => mudar("fim", ate)} />
-      <MarcaPropria campos={campos} mudar={mudar} qrAviso={calculo?.qr_aviso} />
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}
       </Estado>
-      <label>
-        {t("web_preco_cada")}
-        <input
-          value={campos.preco}
-          onChange={(e) => mudar("preco", e.target.value)}
-          placeholder={receita?.exemplo}
-          inputMode="decimal"
-          maxLength={20}
-          autoComplete="off"
-          aria-invalid={!!receita?.erro}
-          aria-describedby={receita?.erro ? "erro-preco" : "receita"}
-          data-testid="preco"
-        />
-      </label>
-      {receita?.erro && <ErroDoCampo id="erro-preco">{receita.erro}</ErroDoCampo>}
-      <p className="receita" id="receita" role="status" data-testid="receita">
-        {receita?.texto}
-      </p>
-      {receita?.texto && (
-        <Ligacao para="/calculadora-de-rifa" className="ajuda" data-testid="ligacao-calculadora">
-          {t("web_calculadora")} <span className="seta">→</span>
-        </Ligacao>
-      )}
+      {/* o que quase ninguém precisa fica recolhido; abre sozinho se já tiver algo preenchido ou com erro (#571) */}
+      <Recolhido rotulo={t("web_mais_opcoes")} abrir={temOpcoes} testid="mais-opcoes">
+        <fieldset className="modo" data-testid="modo">
+          {(["varios", "unico"] as const).map((m) => (
+            <label key={m} className="opcao">
+              <input
+                type="radio"
+                name="modo"
+                value={m}
+                checked={campos.modo === m}
+                onChange={() => mudar("modo", m)}
+              />
+              {t(m === "varios" ? "modo_varios" : "modo_unico")}
+            </label>
+          ))}
+        </fieldset>
+        <label>
+          {t("max_ficheiro")}
+          <input
+            value={campos.max_ficheiro}
+            onChange={(e) => mudar("max_ficheiro", e.target.value)}
+            disabled={campos.modo !== "varios"}
+            inputMode="numeric"
+            data-testid="max-ficheiro"
+            {...estado("max_ficheiro")}
+          />
+        </label>
+        {erroDe("max_ficheiro")}
+        <div className="linha extras">
+          <label>
+            {t("web_prefixos")}
+            <input
+              value={campos.prefixos}
+              onChange={(e) => mudar("prefixos", e.target.value)}
+              placeholder="A-   /   A-, B-, C-"
+              maxLength={120}
+              autoComplete="off"
+              data-testid="prefixos"
+              {...estado("prefixos", "dica-prefixos")}
+            />
+          </label>
+          <label>
+            {t("web_saltar")}
+            <input
+              value={campos.saltar}
+              onChange={(e) => mudar("saltar", e.target.value)}
+              placeholder="13, 100-110"
+              maxLength={300}
+              autoComplete="off"
+              data-testid="saltar"
+              {...estado("saltar")}
+            />
+          </label>
+        </div>
+        {erroDe("prefixos", "saltar")}
+        <p className="suave dica" id="dica-prefixos">
+          {t("web_prefixos_dica")}
+        </p>
+        <div className="linha extras">
+          <label>
+            {t("web_sufixo")}
+            <input
+              value={campos.sufixo}
+              onChange={(e) => mudar("sufixo", e.target.value)}
+              placeholder="-A"
+              maxLength={20}
+              autoComplete="off"
+              data-testid="sufixo"
+              {...estado("sufixo", "dica-sufixo")}
+            />
+          </label>
+          <label>
+            {t("web_passo")}
+            <input
+              value={campos.passo}
+              onChange={(e) => mudar("passo", e.target.value)}
+              inputMode="numeric"
+              maxLength={20}
+              autoComplete="off"
+              data-testid="passo"
+              {...estado("passo", "dica-passo")}
+            />
+          </label>
+        </div>
+        {erroDe("sufixo", "passo")}
+        <p className="suave dica">
+          <span id="dica-sufixo">{t("web_sufixo_dica")}</span>{" "}
+          <span id="dica-passo">{t("web_passo_dica")}</span>
+        </p>
+        <label className="opcao">
+          <input
+            type="checkbox"
+            checked={campos.cor_serie === "1"}
+            onChange={(e) => mudar("cor_serie", e.target.checked ? "1" : "")}
+            data-testid="cor-serie"
+          />
+          {t("web_cor_serie")}
+        </label>
+        <fieldset className="modo" aria-describedby="dica-ordem" data-testid="ordem">
+          <legend>{t("web_ordem")}</legend>
+          {(["", "1"] as const).map((v) => (
+            <label key={v} className="opcao">
+              <input
+                type="radio"
+                name="ordem"
+                value={v}
+                checked={(campos.por_pilha === "1" ? "1" : "") === v}
+                onChange={() => mudar("por_pilha", v)}
+                data-testid={v ? "ordem-pilha" : "ordem-folha"}
+              />
+              {t(v ? "web_ordem_pilha" : "web_ordem_folha")}
+            </label>
+          ))}
+        </fieldset>
+        <p className="suave dica" id="dica-ordem">
+          {t("web_ordem_dica")}
+        </p>
+        <label>
+          {t("web_verso")}
+          <textarea
+            value={campos.verso}
+            onChange={(e) => mudar("verso", e.target.value)}
+            rows={3}
+            maxLength={MAX_VERSO}
+            autoComplete="off"
+            className="texto-verso"
+            data-testid="verso"
+            {...estado("verso", "dica-verso")}
+          />
+        </label>
+        {erroDe("verso")}
+        <p className="suave dica" id="dica-verso">
+          {t("web_verso_dica")}
+          {campos.verso.trim() && ` ${t("web_verso_imprimir")}`}
+        </p>
+        <NomesBilhetes calculo={calculo} mudarFim={(ate) => mudar("fim", ate)} />
+        <MarcaPropria campos={campos} mudar={mudar} qrAviso={calculo?.qr_aviso} />
+        <label>
+          {t("web_preco_cada")}
+          <input
+            value={campos.preco}
+            onChange={(e) => mudar("preco", e.target.value)}
+            placeholder={receita?.exemplo}
+            inputMode="decimal"
+            maxLength={20}
+            autoComplete="off"
+            aria-invalid={!!receita?.erro}
+            aria-describedby={receita?.erro ? "erro-preco" : "receita"}
+            data-testid="preco"
+          />
+        </label>
+        {receita?.erro && <ErroDoCampo id="erro-preco">{receita.erro}</ErroDoCampo>}
+        <p className="receita" id="receita" role="status" data-testid="receita">
+          {receita?.texto}
+        </p>
+        {receita?.texto && (
+          <Ligacao para="/calculadora-de-rifa" className="ajuda" data-testid="ligacao-calculadora">
+            {t("web_calculadora")} <span className="seta">→</span>
+          </Ligacao>
+        )}
+      </Recolhido>
     </Cartao>
   );
 }

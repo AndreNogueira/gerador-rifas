@@ -12,6 +12,7 @@ import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
+import { Recolhido } from "./Recolhido";
 import { useTentarDeNovo } from "./rede";
 import { useResultado } from "./resultado";
 import { enderecoPublico, galeriaNoEndereco, Ligacao, navegar, useLocalizacao } from "./rota";
@@ -129,7 +130,13 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
                 </Ligacao>
               }
             />
-            <CartaoNumeros campos={campos} calculo={calculo} mudar={mudar} pronto={!!s.sessao?.pronto} />
+            <CartaoNumeros
+              campos={campos}
+              calculo={calculo}
+              mudar={mudar}
+              pronto={!!s.sessao?.pronto}
+              temLista={!!s.lista || !!s.sessao?.logotipo}
+            />
             <CartaoDestino
               campos={campos}
               mudar={mudar}
@@ -373,97 +380,103 @@ function Acoes({
           {[...(sessao?.avisos ?? []), ...s.registo].join("\n")}
         </pre>
       )}
-      <div className="acoes-mais">
-        <div className="acoes-grupo" data-testid="acoes-listas">
-          <button
-            type="button"
-            className="texto"
-            {...estado("csv")}
-            onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
-            data-testid="exportar-csv"
-          >
-            <Icone nome="descarregar" />
-            {t("web_exportar_csv")}
-          </button>
-          <button
-            type="button"
-            className="texto"
-            {...estado("controlo")}
-            onClick={() =>
-              void correr("controlo", () =>
-                exportar(() => api.folhaDeControlo(campos), "pdf", "web_fich_controlo"),
-              )
-            }
-            data-testid="exportar-controlo"
-          >
-            <Icone nome="descarregar" />
-            {t("web_folha_controlo")}
-          </button>
-          <button
-            type="button"
-            className="texto"
-            disabled={!sessao}
-            {...estado("ficha")}
-            onClick={() =>
-              void correr("ficha", () =>
-                exportar(() => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos), "pdf", "web_fich_ficha"),
-              )
-            }
-            data-testid="exportar-ficha"
-          >
-            <Icone nome="descarregar" />
-            {t("web_ficha_descarregar")}
-          </button>
+      <Recolhido rotulo={t("web_listas_partilha")} abrir={!!entrega} testid="listas-partilha">
+        <div className="acoes-mais">
+          <div className="acoes-grupo" data-testid="acoes-listas">
+            <button
+              type="button"
+              className="texto"
+              {...estado("csv")}
+              onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
+              data-testid="exportar-csv"
+            >
+              <Icone nome="descarregar" />
+              {t("web_exportar_csv")}
+            </button>
+            <button
+              type="button"
+              className="texto"
+              {...estado("controlo")}
+              onClick={() =>
+                void correr("controlo", () =>
+                  exportar(() => api.folhaDeControlo(campos), "pdf", "web_fich_controlo"),
+                )
+              }
+              data-testid="exportar-controlo"
+            >
+              <Icone nome="descarregar" />
+              {t("web_folha_controlo")}
+            </button>
+            <button
+              type="button"
+              className="texto"
+              disabled={!sessao}
+              {...estado("ficha")}
+              onClick={() =>
+                void correr("ficha", () =>
+                  exportar(
+                    () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
+                    "pdf",
+                    "web_fich_ficha",
+                  ),
+                )
+              }
+              data-testid="exportar-ficha"
+            >
+              <Icone nome="descarregar" />
+              {t("web_ficha_descarregar")}
+            </button>
+          </div>
+          <div className="entrega-blocos">
+            <label>
+              {t("web_entrega_por_bloco")}
+              <input
+                value={porBloco}
+                onChange={(e) => setPorBloco(e.target.value)}
+                inputMode="numeric"
+                maxLength={6}
+                data-testid="por-bloco"
+              />
+            </label>
+            <button
+              type="button"
+              className="texto"
+              {...estado("entrega")}
+              onClick={() =>
+                void correr("entrega", () =>
+                  exportar(() => api.folhaDeEntrega(campos, porBloco), "pdf", "web_fich_entrega"),
+                )
+              }
+              data-testid="exportar-entrega"
+            >
+              <Icone nome="descarregar" />
+              {t("web_folha_entrega")}
+            </button>
+          </div>
+          <div className="acoes-grupo" data-testid="acoes-partilhar">
+            <button
+              type="button"
+              className="texto"
+              onClick={() => void copiarLigacao()}
+              data-testid="copiar-ligacao"
+            >
+              <Icone nome="ligacao" />
+              {t("web_copiar_ligacao")}
+            </button>
+            <button
+              type="button"
+              className="texto"
+              onClick={() => setMostrarMsg((v) => !v)}
+              data-testid="abrir-mensagem-comprador"
+            >
+              <Icone nome="whatsapp" />
+              {t("web_msg_comprador_botao")}
+            </button>
+            <MeusGuardados campos={campos} repor={repor} />
+          </div>
+          {mostrarMsg && <MensagemComprador nomeDaRifa={campos.nome} />}
         </div>
-        <div className="entrega-blocos">
-          <label>
-            {t("web_entrega_por_bloco")}
-            <input
-              value={porBloco}
-              onChange={(e) => setPorBloco(e.target.value)}
-              inputMode="numeric"
-              maxLength={6}
-              data-testid="por-bloco"
-            />
-          </label>
-          <button
-            type="button"
-            className="texto"
-            {...estado("entrega")}
-            onClick={() =>
-              void correr("entrega", () =>
-                exportar(() => api.folhaDeEntrega(campos, porBloco), "pdf", "web_fich_entrega"),
-              )
-            }
-            data-testid="exportar-entrega"
-          >
-            <Icone nome="descarregar" />
-            {t("web_folha_entrega")}
-          </button>
-        </div>
-        <div className="acoes-grupo" data-testid="acoes-partilhar">
-          <button
-            type="button"
-            className="texto"
-            onClick={() => void copiarLigacao()}
-            data-testid="copiar-ligacao"
-          >
-            <Icone nome="ligacao" />
-            {t("web_copiar_ligacao")}
-          </button>
-          <button
-            type="button"
-            className="texto"
-            onClick={() => setMostrarMsg((v) => !v)}
-            data-testid="abrir-mensagem-comprador"
-          >
-            <Icone nome="whatsapp" />
-            {t("web_msg_comprador_botao")}
-          </button>
-          <MeusGuardados campos={campos} repor={repor} />
-        </div>
-        {mostrarMsg && <MensagemComprador nomeDaRifa={campos.nome} />}
-      </div>
+      </Recolhido>
     </section>
   );
 }

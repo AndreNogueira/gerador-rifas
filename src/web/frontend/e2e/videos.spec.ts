@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type Browser, expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "./ajuda";
+import { abrirOpcoes, fixture } from "./ajuda";
 
 // Grava os vídeos das funcionalidades (um por funcionalidade e por língua, em português e inglês) a partir da própria interface do site.
 // NÃO corre nos testes normais: `pnpm videos` (GRAVAR_VIDEOS=1). Escreve `videos-gravados/web_<id>_<lg>.webm` e `.json` (o instante em que
@@ -96,6 +96,7 @@ async function carregar(page: Page, input: Locator, ficheiro: string) {
 async function preparar(page: Page, template: string, algarismos: string, lg: Lg) {
   // a língua vem do URL, não do browser (sem prefixo é sempre português: ver `src/web/frontend/src/rota.tsx`)
   await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+  await abrirOpcoes(page);
   await expect(page.getByTestId("upload-template")).toBeAttached();
   await page.getByTestId("upload-template").setInputFiles(fixture(template));
   await expect(page.getByTestId("estado-template")).toContainText("✔");
@@ -169,6 +170,7 @@ const CENAS: Cena[] = [
     id: "lista",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await abrirOpcoes(page);
       await legenda(page, T("Lista de bilhetes e folha de controlo", "Ticket list and control sheet"), 2000);
       await escrever(page, page.getByTestId("ate"), "120");
       await escrever(page, page.getByTestId("nome"), T("Rifa de Natal", "Christmas raffle"));
@@ -250,6 +252,7 @@ const CENAS: Cena[] = [
     id: "galeria",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await abrirOpcoes(page);
       await legenda(
         page,
         T("Sem modelo do Canva? Use a galeria", "No Canva template? Use the gallery"),
@@ -330,6 +333,7 @@ const CENAS: Cena[] = [
     id: "numeradas",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await abrirOpcoes(page);
       await legenda(
         page,
         T("Precisa de etiquetas com um número em cada uma?", "Need labels with a number on each one?"),
@@ -383,6 +387,7 @@ const CENAS: Cena[] = [
     id: "editor",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await abrirOpcoes(page);
       await legenda(
         page,
         T("Sem Canva? Desenhe a sua rifa no editor", "No Canva? Design your ticket in the editor"),
@@ -837,6 +842,7 @@ const CENAS: Cena[] = [
     id: "whatsapp",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await abrirOpcoes(page);
       await legenda(page, T("Mensagem para o comprador", "Message for the buyer"), 1800);
       await clicar(page, page.getByTestId("abrir-mensagem-comprador"));
       await expect(page.getByTestId("mensagem-comprador")).toBeVisible();
@@ -1341,6 +1347,7 @@ const TUTORIAL: Cena = {
   prefixo: "site",
   rodar: async (page, T, lg) => {
     await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+    await abrirOpcoes(page);
     await expect(page.getByTestId("upload-template")).toBeAttached();
     await legenda(page, T("Criar rifas numeradas, passo a passo", "Numbered raffle tickets, step by step"));
     await legenda(page, T("1. Carregue o seu modelo em PDF", "1. Load your PDF template"), 800);

@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "./ajuda";
+import { abrirOpcoes, fixture } from "./ajuda";
 
 /** Carrega o template e os algarismos de exemplo e espera que a app os aceite. */
 async function prepararFicheiros(page: Page) {
   await page.goto("/criar");
+  await abrirOpcoes(page);
   await expect(page.getByTestId("upload-template")).toBeAttached();
   await page.getByTestId("upload-template").setInputFiles(fixture("template_exemplo.pdf"));
   await expect(page.getByTestId("estado-template")).toContainText("5 bilhetes");
@@ -135,6 +136,7 @@ test.describe("o gerador, de ponta a ponta", () => {
 
   test("a galeria cria o template e os algarismos, e o QR de verificação aparece", async ({ page }) => {
     await page.goto("/criar");
+    await abrirOpcoes(page);
     await expect(page.getByTestId("galeria")).toBeAttached();
     await page.getByTestId("galeria").locator("summary").click();
     await page.getByTestId("galeria-desenho").click();
@@ -156,6 +158,7 @@ test.describe("o gerador, de ponta a ponta", () => {
 
   test("a lista sai em CSV e a folha de controlo em PDF", async ({ page }) => {
     await page.goto("/criar");
+    await abrirOpcoes(page);
     await page.getByTestId("ate").fill("40");
     await page.getByTestId("nome").fill("Lista");
     const [csv] = await Promise.all([
@@ -179,12 +182,14 @@ test.describe("o gerador, de ponta a ponta", () => {
     await page.getByTestId("algarismos").fill("6");
     await expect(page.getByTestId("resumo")).toContainText("999 números");
     await page.reload();
+    await abrirOpcoes(page);
     await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
     await expect(page.getByTestId("prefixos")).toHaveValue("A-");
     await expect(page.getByTestId("saltar")).toHaveValue("13");
     await expect(page.getByTestId("algarismos")).toHaveValue("6");
     await expect(page.getByTestId("resumo")).toContainText("999 números");
     await page.goto("/criar?de=1&ate=20&modo=varios"); // uma ligação partilhada ganha ao que lá estava
+    await abrirOpcoes(page);
     await expect(page.getByTestId("resumo")).toContainText("20 números");
     await expect(page.getByTestId("saltar")).toHaveValue("");
   });
@@ -193,6 +198,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await prepararFicheiros(page);
     const outro = await context.newPage();
     await outro.goto("/criar");
+    await abrirOpcoes(outro);
     await expect(outro.getByTestId("estado-template")).not.toBeEmpty();
     await expect(outro.getByTestId("estado-template")).not.toContainText("5 bilhetes"); // sessão própria, vazia
     await outro.getByTestId("galeria").locator("summary").click();
@@ -206,6 +212,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     const f = await gerarEDescarregar(page, "Rifa do A", "10");
     expect(f.nome).toBe("Rifa do A - 0001 - 0010.pdf");
     await page.reload(); // recarregar retoma a mesma sessão
+    await abrirOpcoes(page);
     await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
     await expect(page.getByTestId("descarregar")).toBeVisible();
     // fechar tudo e voltar a abrir: o último trabalho continua lá
@@ -213,6 +220,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     const reaberto = await context.newPage();
     await page.close();
     await reaberto.goto("/criar");
+    await abrirOpcoes(reaberto);
     await expect(reaberto.getByTestId("estado-template")).toContainText("template_exemplo");
   });
 
@@ -220,6 +228,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     page,
   }) => {
     await page.goto("/criar");
+    await abrirOpcoes(page);
     await page.getByTestId("upload-template").setInputFiles(fixture("template_exemplo_1_rifa.pdf"));
     await expect(page.getByTestId("algarismos")).toHaveValue("4");
     await page.getByTestId("upload-algarismos").setInputFiles(fixture("digitos_exemplo.pdf"));
@@ -231,6 +240,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     const folha = await page.getByTestId("resumo").innerText();
 
     await page.reload();
+    await abrirOpcoes(page);
     await expect(page.getByTestId("estado-template")).toContainText("✔");
     await page.getByTestId("guardados-guardar").click();
     await page.getByTestId("dialogo-entrada").fill("Bloco");
@@ -255,6 +265,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     page,
   }) => {
     await page.goto("/criar");
+    await abrirOpcoes(page);
     await expect(page.getByTestId("inicio-modelo")).toBeVisible();
     const m = await page.evaluate(() => {
       const caixa = (s: string) => (document.querySelector(s) as Element).getBoundingClientRect();

@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
+import { abrirOpcoes } from "./ajuda";
 import { medirContraste } from "./ajuda-contraste";
 
 test.describe("páginas, sorteio e PWA", () => {
@@ -19,6 +20,7 @@ test.describe("páginas, sorteio e PWA", () => {
   }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto("/de/criar");
+    await abrirOpcoes(page);
     await page.getByTestId("abrir-mensagem-comprador").click();
     await expect(page.getByTestId("comprovativo-fazer")).toBeDisabled();
     await page.getByTestId("msg-comprador-numero").fill("0047");
