@@ -350,7 +350,7 @@ function Desvio({
   const descarregar = async () => {
     setErro("");
     try {
-      guardarBlob(await api.folhaDeTestePdf(id, campos), "pagina-de-teste.pdf");
+      guardarBlob(await api.folhaDeTestePdf(id, campos), `${t("web_fich_teste")}.pdf`);
     } catch (e) {
       if (e instanceof ErroApi) setErro(e.message);
       else if (e instanceof ErroRede) setErro(t("web_erro_rede"));

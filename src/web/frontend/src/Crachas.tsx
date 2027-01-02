@@ -11,9 +11,9 @@ const INICIAL: PedidoCrachas = { tipo: "cracha", nomes: "", evento: "", texto: "
 
 /** Os três desenhos e quantos nomes leva cada folha (`core/crachas.py`; um teste do servidor confere-os). */
 export const TIPOS = [
-  { id: "cracha", porPagina: 10, ficheiro: "crachas.pdf" },
-  { id: "certificado", porPagina: 1, ficheiro: "certificados.pdf" },
-  { id: "mesa", porPagina: 6, ficheiro: "marcadores.pdf" },
+  { id: "cracha", porPagina: 10, ficheiro: "web_fich_crachas" },
+  { id: "certificado", porPagina: 1, ficheiro: "web_fich_certificados" },
+  { id: "mesa", porPagina: 6, ficheiro: "web_fich_marcadores" },
 ] as const;
 
 /** Os campos de uma linha, com os limites de `core/crachas.py`, e os desenhos que os usam. */
@@ -91,7 +91,7 @@ export function Crachas() {
   const descarregar = () =>
     correr("pdf", async () => {
       try {
-        guardarBlob(await api.crachasPdf(p), desenho.ficheiro);
+        guardarBlob(await api.crachasPdf(p), `${t(desenho.ficheiro)}.pdf`);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }

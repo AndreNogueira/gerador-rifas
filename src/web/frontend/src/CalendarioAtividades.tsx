@@ -145,7 +145,7 @@ export function CalendarioAtividades() {
 
   const descarregar = async () => {
     try {
-      guardarBlob(await api.calendarioPdf(p), "calendario.pdf");
+      guardarBlob(await api.calendarioPdf(p), `${t("web_fich_calendario")}.pdf`);
     } catch (x) {
       aviso(textoDoErro(x, t));
     }

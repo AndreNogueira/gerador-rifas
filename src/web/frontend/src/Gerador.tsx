@@ -222,9 +222,11 @@ function Acoes({
   const [mostrarMsg, setMostrarMsg] = useState(false);
   const [porBloco, setPorBloco] = useState("10"); // só da folha de entrega: não é um campo do pedido
   /** Pede ao servidor a lista ou a folha de controlo e entrega-a como descarga (nada fica guardado no servidor). */
-  const exportar = async (pedir: () => Promise<Blob>, extensao: string, prefixo = "") => {
+  /** `modelo`: a chave do texto com o nome do ficheiro na língua do site, com `{nome}` (#534). */
+  const exportar = async (pedir: () => Promise<Blob>, extensao: string, modelo = "") => {
     try {
-      const nome = `${prefixo}${nomeSeguro(campos.nome) || "rifas"}.${extensao}`;
+      const base = nomeSeguro(campos.nome) || "rifas";
+      const nome = `${modelo ? t(modelo, { nome: base }) : base}.${extensao}`;
       guardarBlob(await pedir(), nome);
     } catch (e) {
       if (e instanceof ErroApi) aviso(e.message, e.tipo);
@@ -360,7 +362,9 @@ function Acoes({
             className="texto"
             {...estado("controlo")}
             onClick={() =>
-              void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
+              void correr("controlo", () =>
+                exportar(() => api.folhaDeControlo(campos), "pdf", "web_fich_controlo"),
+              )
             }
             data-testid="exportar-controlo"
           >
@@ -374,11 +378,7 @@ function Acoes({
             {...estado("ficha")}
             onClick={() =>
               void correr("ficha", () =>
-                exportar(
-                  () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
-                  "pdf",
-                  "Ficha de encomenda - ",
-                ),
+                exportar(() => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos), "pdf", "web_fich_ficha"),
               )
             }
             data-testid="exportar-ficha"
@@ -404,7 +404,7 @@ function Acoes({
             {...estado("entrega")}
             onClick={() =>
               void correr("entrega", () =>
-                exportar(() => api.folhaDeEntrega(campos, porBloco), "pdf", "Entrega - "),
+                exportar(() => api.folhaDeEntrega(campos, porBloco), "pdf", "web_fich_entrega"),
               )
             }
             data-testid="exportar-entrega"

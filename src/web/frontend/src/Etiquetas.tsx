@@ -82,7 +82,7 @@ export function Etiquetas({
     const p = pedidoEtiquetas();
     if (!p) return;
     try {
-      guardarBlob(await api.precarioEtiquetasPdf(p), "etiquetas.pdf");
+      guardarBlob(await api.precarioEtiquetasPdf(p), `${t("web_fich_etiquetas")}.pdf`);
     } catch (x) {
       aviso(textoDoErro(x, t));
     }
