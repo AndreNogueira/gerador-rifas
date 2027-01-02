@@ -34,6 +34,7 @@ describe("rodapé e páginas de texto", () => {
       "API",
       "Termos",
       "Privacidade",
+      "Licenças",
     ]);
     expect(screen.queryByTestId("donativo")).toBeNull();
   });
