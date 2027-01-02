@@ -1,9 +1,11 @@
 """#524 e #530: no preçário e no calendário em PDF nenhum texto fica por cima de outro, e todos se leem (contraste de pelo menos 4,5)."""
+import ctypes
+
 import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 import pytest
 
-from core import moeda, precario
+from core import calendario_atividades, moeda, precario
 from core import precario_catalogo as cat
 
 
@@ -43,3 +45,56 @@ def test_com_dois_tamanhos_os_nomes_nao_saem_cortados(colunas):
     assert "…" not in texto
     for ln in p.linhas:
         assert cat.nome_imprimivel(cat.ARTIGOS[ln.artigo], "pt") in texto
+
+
+# ------------------------------------------------------------------ #530: o texto lê-se sobre o fundo onde está
+def _luz(rgb) -> float:
+    def canal(v):
+        v /= 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (canal(v) for v in rgb[:3])
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _fracos(pdf: bytes) -> list:
+    """Os textos com menos de 4,5 contra o que está por baixo: guarda-se a cor de cada um, tiram-se os textos da página e desenha-se só o fundo."""
+    fracos = []
+    for indice in range(len(pdfium.PdfDocument(pdf))):
+        pagina = pdfium.PdfDocument(pdf)[indice]
+        textos = list(pagina.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_TEXT]))
+        lidos, tp = [], pagina.get_textpage()
+        for o in textos:
+            cor = [ctypes.c_uint() for _ in range(4)]
+            assert pdfium_c.FPDFPageObj_GetFillColor(o.raw, *cor)
+            caixa = o.get_bounds()
+            lidos.append((tp.get_text_bounded(*caixa).strip(), caixa, [c.value for c in cor[:3]]))
+        for o in textos:
+            pagina.remove_obj(o)
+        pagina.gen_content()
+        escala = 2
+        fundo = pagina.render(scale=escala).to_pil().convert("RGB")
+        for texto, (x0, y0, x1, y1), cor in lidos:
+            zona = fundo.crop((int(x0 * escala), int(fundo.height - y1 * escala), int(x1 * escala) + 1, int(fundo.height - y0 * escala) + 1))
+            pixeis = sorted(zona.get_flattened_data(), key=_luz)
+            meio = pixeis[len(pixeis) // 2]                          # a mediana: os fios e os pontos que passam por trás não são o fundo
+            a, b = _luz(cor), _luz(meio)
+            contraste = (max(a, b) + 0.05) / (min(a, b) + 0.05)
+            if contraste < 4.5:
+                fracos.append((texto, cor, meio, round(contraste, 2)))
+    return fracos
+
+
+@pytest.mark.parametrize("desenho", [d.id for d in precario.DESENHOS])
+def test_o_preçario_le_se_em_todos_os_desenhos(desenho):
+    p = _precario("pt", "EUR", 1500, desenho=desenho)
+    assert _fracos(precario.criar_pdf(p)) == []
+
+
+@pytest.mark.parametrize("disposicao", calendario_atividades.DISPOSICOES)
+@pytest.mark.parametrize("desenho", [d.id for d in precario.DESENHOS])
+def test_o_calendario_le_se_em_todos_os_desenhos(desenho, disposicao):
+    atividades = tuple(calendario_atividades.Atividade(nome=f"Atividade {i}", inicio=f"{10 + i}:00", fim=f"{11 + i}:30", local="Sala", dias=(i,),
+                                                        destaque=i == 1) for i in range(3))
+    c = calendario_atividades.Calendario(titulo="Semana", dias=tuple(calendario_atividades.Dia(semana=i) for i in range(5)), atividades=atividades,
+                                         desenho=desenho, disposicao=disposicao, mostrar_local=True)
+    assert _fracos(calendario_atividades.criar_pdf(c)) == []

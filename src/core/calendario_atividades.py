@@ -509,7 +509,7 @@ def _desenhar_lista(cv, c: Calendario, d, m: _Pagina, colunas: list[list[_Bloco]
                 continue
             a = b.atividade
             if a is None:
-                cv.setFillColorRGB(*suave)
+                cv.setFillColorRGB(*precario._cor_suave_texto(d))
                 cv.setFont("Vera", 10.5 * f * s)
                 cv.drawString(x + 6 * f, y - 13.5 * f * s, "—")
                 y -= b.altura
@@ -526,7 +526,7 @@ def _desenhar_lista(cv, c: Calendario, d, m: _Pagina, colunas: list[list[_Bloco]
             cv.drawString(xn, base, nome)
             if c.mostrar_local and a.local.strip():
                 local, tam2 = precario._ajustado(" ".join(a.local.split()), False, 8.5 * f * s, x + col_larg - 4 * f - xn, 6 * f)
-                cv.setFillColorRGB(*suave)
+                cv.setFillColorRGB(*precario._cor_suave_texto(d))
                 cv.setFont(letras.fonte(local), tam2)
                 cv.drawString(xn, base - 11 * f * s, local)
             cv.setStrokeColorRGB(*suave)                                       # um fio pontilhado entre atividades
@@ -583,7 +583,7 @@ def _desenhar_grelha(cv, c: Calendario, d, m: _Pagina, dias: list[tuple[int, lis
         cv.setLineWidth(0.35 * f)
         cv.line(x0 + eixo - 3 * f, y, x0 + largura, y)
         if h < h1:
-            cv.setFillColorRGB(*suave)
+            cv.setFillColorRGB(*precario._cor_suave_texto(d))
             cv.setFont("Vera", tam_hora)
             cv.drawRightString(x0 + eixo - 5 * f, y - tam_hora - 1 * f, texto_hora(h * 60))
     lg_dias = _lingua_do_pdf(c.lingua)
@@ -613,7 +613,7 @@ def _desenhar_grelha(cv, c: Calendario, d, m: _Pagina, dias: list[tuple[int, lis
             cv.setStrokeColorRGB(*(realce if a.destaque else d.principal))
             cv.setLineWidth(0.8 * f)
             cv.roundRect(bx + 0.8 * f, by_topo - bh + 0.8 * f, larg_faixa - 1.6 * f, bh - 1.6 * f, 3 * f, stroke=1, fill=1)
-            _texto_do_bloco(cv, c, a, d, texto, suave, bx + 3.5 * f, by_topo - 2 * f, larg_faixa - 7 * f, bh - 4 * f, f)
+            _texto_do_bloco(cv, c, a, d, precario._legivel(texto, fundo), precario._cor_suave_texto(d, fundo), bx + 3.5 * f, by_topo - 2 * f, larg_faixa - 7 * f, bh - 4 * f, f)
 
 
 def _texto_do_bloco(cv, c: Calendario, a: Atividade, d, texto, suave, x: float, y_topo: float, largura: float, altura: float, f: float) -> None:

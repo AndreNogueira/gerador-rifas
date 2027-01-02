@@ -36,6 +36,7 @@ FORMATOS = {"A5": (419.53, 595.28), "A4": (595.28, 841.89), "A3": (841.89, 1190.
 ORIENTACOES = ("vertical", "horizontal")
 MAX_LINHAS, MAX_TITULO, MAX_SUBTITULO, MAX_RODAPE, MAX_NOME = 80, 40, 70, 120, 40
 ESCALA_MAX, ESCALA_MIN, PASSO_ESCALA, MAX_PAGINAS = 1.5, 0.55, 0.05, 5
+CONTRASTE_TEXTO = 4.5
 PARTE_DOS_PRECOS = 0.6                # com dois preços, o máximo da largura de uma coluna que os dois juntos podem levar
 PASTA_ICONES = Path(__file__).resolve().parent / "icones_precario"
 
@@ -188,6 +189,22 @@ def _cor_texto(d):
 
 def _cor_suave(d):
     return (0.62, 0.66, 0.62) if _escuro(d) else CINZA
+
+
+def _legivel(cor, fundo, alvo=None) -> tuple:
+    """`cor`, aproximada do `alvo` (e, se não chegar, do preto ou do branco) o que for preciso para um texto nela se ler sobre `fundo` (4,5:1, #530)."""
+    extremo = max(((0.0, 0.0, 0.0), (1.0, 1.0, 1.0)), key=lambda c: _contraste(c, fundo))
+    for destino in (alvo or extremo, extremo):
+        for passo in range(11):
+            nova = _misturar(cor, destino, passo / 10)
+            if _contraste(nova, fundo) >= CONTRASTE_TEXTO:
+                return nova
+    return extremo
+
+
+def _cor_suave_texto(d, fundo=None) -> tuple:
+    """A cor suave para TEXTO (os fios e os pontos podem ficar claros: esses usam `_cor_suave`)."""
+    return _legivel(_cor_suave(d), fundo or d.papel, _cor_texto(d))
 
 
 def _cor_rodape(d):
@@ -621,7 +638,7 @@ def _categoria(c, p: Precario, d, categoria: str, x: float, y_topo: float, largu
     c.setFont(letras.fonte(t, True), tam)
     c.drawString(x, y_topo - 15.5 * f * s, t)
     if p.tamanhos:                                                          # os rótulos das duas colunas de preços, por cima delas
-        c.setFillColorRGB(*_cor_suave(d))
+        c.setFillColorRGB(*_cor_suave_texto(d))
         for i, r in enumerate(p.rotulos):
             rt, tr = _ajustado(r.strip(), True, 10 * f * sf, col, 6 * f)
             c.setFont(letras.fonte(rt, True), tr)
