@@ -125,6 +125,16 @@ export function Galeria({
   const [idTamanho, setIdTamanho] = useState<string>(TAMANHOS[0].id);
   const tamanho = TAMANHOS.find((x) => x.id === idTamanho) ?? TAMANHOS[0];
   const numeros = quantosNumeros(campos);
+  // como `pedido.resumo_do_pedido`: com «vários PDFs», cada ficheiro começa numa folha nova (#570)
+  const maximo =
+    campos.modo === "varios" && /^\d+$/.test(campos.max_ficheiro.trim()) ? Number(campos.max_ficheiro) : 0;
+  const ficheiros = maximo > 0 ? Math.ceil(numeros / maximo) : 1;
+  const porFicheiro = maximo > 0 ? maximo : numeros;
+  const paginas =
+    ficheiros > 0
+      ? (ficheiros - 1) * Math.ceil(porFicheiro / tamanho.porFolha) +
+        Math.ceil((numeros - (ficheiros - 1) * porFicheiro) / tamanho.porFolha)
+      : 0;
   const [f, setF] = useState<Textos>(VAZIOS);
   const [quantos, setQuantos] = useState(MIN_PREMIOS);
   const [diaIso, setDiaIso] = useState(""); // a data escolhida no calendário (aaaa-mm-dd)
@@ -270,9 +280,10 @@ export function Galeria({
       </label>
       {numeros > 0 && (
         <p className="suave" aria-live="polite" data-testid="galeria-folhas">
-          {t("resumo_unico_papel", {
+          {t(ficheiros > 1 ? "resumo_varios_papel" : "resumo_unico_papel", {
             qtd: numeros,
-            paginas: Math.ceil(numeros / tamanho.porFolha),
+            ficheiros,
+            paginas,
             papel: "A4",
           })}
         </p>

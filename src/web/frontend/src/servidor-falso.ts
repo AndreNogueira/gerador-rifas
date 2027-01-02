@@ -303,6 +303,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria_tamanho: "Bilhetes por folha A4",
     resumo_unico_papel:
       "{qtd} {qtd:número|números} · 1 PDF com {paginas} {paginas:folha|folhas} de papel {papel}",
+    resumo_varios_papel:
+      "{qtd} {qtd:número|números} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} {paginas:folha|folhas} de papel {papel} no total",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",
@@ -1714,6 +1716,7 @@ export class ServidorFalso {
         : {
             ...s,
             tem_modelo: true,
+            previa: null, // como o servidor a sério: um modelo novo deita fora a pré-visualização
             modelo_url: `/api/sessoes/${id}/modelo.pdf`,
             template: { nome, estado: "ok" as const, texto: `✔ 5 bilhetes\n${nome}`, detalhe: "" },
             algarismos: s.algarismos.nome

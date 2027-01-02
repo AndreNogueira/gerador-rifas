@@ -347,9 +347,9 @@ describe("galeria de templates (M4)", () => {
     ]);
     await userEvent.clear(screen.getByLabelText("Até"));
     await userEvent.type(screen.getByLabelText("Até"), "500");
-    expect(t("galeria-folhas")).toHaveTextContent("500 números · 1 PDF com 100 folhas de papel A4");
+    expect(t("galeria-folhas")).toHaveTextContent("500 números · 2 PDFs · 100 folhas de papel A4 no total"); // 300 por ficheiro (#570)
     await userEvent.selectOptions(tamanho, "medio");
-    expect(t("galeria-folhas")).toHaveTextContent("com 63 folhas");
+    expect(t("galeria-folhas")).toHaveTextContent("63 folhas"); // 38 + 25
     await waitFor(() => expect(previas().some((p) => p.url.includes("tamanho=medio"))).toBe(true));
     await userEvent.type(t("galeria-titulo"), "Rifa");
     await userEvent.click(t("galeria-usar"));
