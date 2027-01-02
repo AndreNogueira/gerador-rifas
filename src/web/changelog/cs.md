@@ -187,6 +187,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Ceník, kalendář a editor:** při dvou velikostech se už nic nepřekrývá, časy a popisky jsou čitelnější, v hindštině se stránky otevřou bez chyby, nová aktivita začíná v den, který se počítá, každá karta si drží svůj ceník, starý odkaz po změně zmizí a v editoru lze napsat šířku, výšku i velikost písma.
 - **Texty:** opravené názvy tlačítek v ukrajinštině, němčině a švédštině, brazilská portugalština bez zbytků z Portugalska, čínské zprávy bez „státní loterie“, správné tvary u počtu položek a návody s předponami, které generátor přijme.
 - Aplikace pro Windows: v editoru se nemožný rozměr hned opraví a návrh se přestane zasekávat; v kalendáři začíná nová aktivita prvním dnem, který se počítá, a popisek „Nepočítá se“ je vidět celý.
+- V nizozemštině, italštině, rumunštině a katalánštině teď text oslovuje čtenáře všude stejně: v rozhraní, návodech i na stránkách nápovědy.
 
 ## 3.104.0 — 2026-12-04
 

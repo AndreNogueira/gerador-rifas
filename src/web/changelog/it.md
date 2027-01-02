@@ -187,6 +187,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Listino, calendario ed editor:** con due formati non si sovrappone più nulla, orari ed etichette si leggono meglio, in hindi le pagine si aprono senza errori, una nuova attività parte da un giorno che conta, ogni scheda conserva il suo listino, il vecchio link non compare più dopo una modifica e nell’editor si possono digitare larghezza, altezza e dimensione del testo.
 - **Testi:** corretti nomi di pulsanti in ucraino, tedesco e svedese, portoghese del Brasile senza residui del Portogallo, messaggi in cinese senza «lotteria», «1 articolo» al singolare e guide con prefissi che il generatore accetta.
 - App Windows: nell’editor, una misura impossibile viene corretta subito invece di bloccare il disegno; nel calendario, una nuova attività parte dal primo giorno che conta e l’etichetta «Non conta» si legge per intero.
+- In olandese, italiano, romeno e catalano il testo si rivolge ora al lettore sempre allo stesso modo: interfaccia, guide e pagine di aiuto.
 
 ## 3.104.0 — 2026-12-04
 

@@ -130,7 +130,7 @@ TEXTOS: dict[str, dict[str, str]] = {
         "estatisticas": "Statistiche: ogni registrazione dura {eventos} giorni e le misurazioni tecniche del server {tecnicas} giorni. Di ogni giorno resta un riepilogo con i soli totali, senza scadenza.",
         "copias": "Copie di sicurezza: una volta alla settimana copiamo i commenti, i codici, i disegni e i listini condivisi, le richieste e i nomi delle chiavi dell'API, il registro delle azioni e i riepiloghi giornalieri. Ciò che viene eliminato o supera la scadenza esce dalla base di dati, ma può restare in una di queste copie fino a {semanas} settimane, finché un'altra copia settimanale non la sostituisce. Il responsabile del sito può anche fare una copia a mano, che resta finché non ne fa un'altra.",
         "drand_titulo": "Estrazione con drand",
-        "drand": "Nella pagina dell'estrazione, il pulsante «{botao}» collega il suo browser direttamente ad api.drand.sh, un servizio esterno, che quindi riceve il suo indirizzo IP. Accade solo quando preme il pulsante e non gli inviamo nulla della sua estrazione. In alternativa può scrivere il codice a mano.",
+        "drand": "Nella pagina dell'estrazione, il pulsante «{botao}» collega il tuo browser direttamente ad api.drand.sh, un servizio esterno, che quindi riceve il tuo indirizzo IP. Accade solo quando preme il pulsante e non gli inviamo nulla della tua estrazione. In alternativa può scrivere il codice a mano.",
     },
     "nl": {
         "titulo": "Bewaartermijnen en reservekopieën",

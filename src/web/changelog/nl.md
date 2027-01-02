@@ -187,6 +187,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Prijslijst, kalender en editor:** met twee maten overlapt niets meer, tijden en labels zijn beter leesbaar, in het Hindi openen de pagina's zonder fout, een nieuwe activiteit begint op een dag die meetelt, elk tabblad bewaart zijn eigen prijslijst, de oude link verdwijnt na een wijziging en in de editor kunt u breedte, hoogte en tekengrootte intypen.
 - **Teksten:** knopnamen in het Oekraïens, Duits en Zweeds verbeterd, Braziliaans Portugees zonder resten uit Portugal, Chinese berichten zonder ‘staatsloterij’, ‘1 artikel’ in het enkelvoud en handleidingen met voorvoegsels die de generator accepteert.
 - Windows-app: in de editor wordt een onmogelijke maat meteen gecorrigeerd in plaats van het ontwerp te laten vastlopen; in de kalender begint een nieuwe activiteit op de eerste dag die meetelt en is het label ‘Telt niet’ volledig leesbaar.
+- In het Nederlands, Italiaans, Roemeens en Catalaans wordt de lezer nu overal op dezelfde manier aangesproken: in de interface, de uitleg en de hulppagina’s.
 
 ## 3.104.0 — 2026-12-04
 

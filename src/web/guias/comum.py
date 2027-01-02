@@ -6,7 +6,7 @@ FIM = {
     "es": "El servicio es gratuito, sin registro, y no guarda sus archivos. Puede empezar ahora mismo.",
     "fr": "Le service est gratuit, sans inscription, et ne conserve pas vos fichiers. Vous pouvez commencer dès maintenant.",
     "de": "Der Dienst ist kostenlos, ohne Anmeldung, und speichert Ihre Dateien nicht. Sie können sofort loslegen.",
-    "it": "Il servizio è gratuito, senza registrazione, e non conserva i suoi file. Può iniziare subito.",
+    "it": "Il servizio è gratuito, senza registrazione, e non conserva i tuoi file. Puoi iniziare subito.",
     "nl": "De dienst is gratis, zonder registratie, en bewaart uw bestanden niet. U kunt meteen beginnen.",
     "pl": "Usługa jest bezpłatna, bez rejestracji, i nie przechowuje waszych plików. Możecie zacząć od razu.",
     "sv": "Tjänsten är gratis, kräver ingen registrering och sparar inte era filer. Ni kan börja direkt.",

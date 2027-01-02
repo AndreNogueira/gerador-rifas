@@ -341,9 +341,9 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Am nevoie de autorizație sau licență pentru o tombolă?",
          "Depinde de țară, de regiune și adesea de primărie: în unele locuri trebuie cerută o autorizație sau o licență (de exemplu, la primărie sau la altă autoritate), în altele nu. Acest serviciu nu poate ști care este cazul dvs.: verificați întotdeauna regulile locale înainte de a vinde bilete. Ghidurile pas cu pas de la {como_fazer} explică cum se organizează o tombolă. Generatorul de tombole ajută la design, numerotare și extragere; nu este consultanță juridică."),
         ("Cum numerotez biletele de tombolă făcute în Canva?",
-         "Scrie 0001 pe cotor și pe bilet și descarcă modelul în PDF. Într-un alt PDF, scrie 0123456789 cu același font. Încarcă-le pe amândouă în generator: el scrie numerele următoare, identice pe ambele părți."),
+         "Scrieți 0001 pe cotor și pe bilet și descărcați modelul în PDF. Într-un alt PDF, scrieți 0123456789 cu același font. Încărcați-le pe amândouă în generator: el scrie numerele următoare, identice pe ambele părți."),
         ("Cum fac bilete numerotate în Word?",
-         "Cu îmbinarea de corespondență din Word și o listă de numere făcută în Excel. Dacă nu vrei să configurezi asta, alege un model din galeria Generatorului de tombole și indică primul și ultimul număr."),
+         "Cu îmbinarea de corespondență din Word și o listă de numere făcută în Excel. Dacă nu doriți să configurați asta, alegeți un model din galeria Generatorului de tombole și indicați primul și ultimul număr."),
     ],
     "el": [
         ("Είναι η Γεννήτρια λαχειοφόρου πραγματικά δωρεάν;",
