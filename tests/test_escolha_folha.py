@@ -30,10 +30,16 @@ def test_ler_margem_valida(txt, valor):
     assert ef.ler_margem(txt) == valor
 
 
-@pytest.mark.parametrize("txt", ["", "-1", "51", "5.5", "abc", "100"])
-def test_ler_margem_invalida(txt):
+@pytest.mark.parametrize("txt", ["", "5.5", "abc"])
+def test_ler_margem_que_nao_e_um_inteiro(txt):
     e = erro_de(ef.ler_margem, txt)
     assert e[:2] == ("ErroRifas", "int_invalido") and e[2]["campo"].startswith("Margem")
+
+
+@pytest.mark.parametrize("txt", ["-1", "51", "100"])
+def test_ler_margem_fora_dos_limites_diz_os_limites(txt):
+    e = erro_de(ef.ler_margem, txt)
+    assert e[:2] == ("ErroRifas", "err_entre") and (e[2]["min"], e[2]["max"]) == (0, 50)
 
 
 # ------------------------------------------------------------------ escolher_folha
@@ -57,10 +63,10 @@ def test_papel_e_margem_mudam_o_resultado(info1):
     assert ef.escolher_folha(info1, "Letter", "0", "").disp.papel == "Letter"
 
 
-@pytest.mark.parametrize("porfolha", ["0", "-2", "x", "1.5"])
-def test_porfolha_invalido(info1, porfolha):
+@pytest.mark.parametrize("porfolha,chave", [("0", "err_minimo"), ("-2", "err_minimo"), ("x", "int_invalido"), ("1.5", "int_invalido")])
+def test_porfolha_invalido(info1, porfolha, chave):
     e = erro_de(ef.escolher_folha, info1, "A4", "5", porfolha)
-    assert e[:2] == ("ErroRifas", "int_invalido") and e[2]["campo"].startswith("Rifas por folha")
+    assert e[:2] == ("ErroRifas", chave) and e[2]["campo"].startswith("Rifas por folha")
 
 
 def test_a_margem_e_verificada_antes_das_rifas_por_folha(info1):

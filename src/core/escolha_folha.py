@@ -27,14 +27,21 @@ def tem_folha(info: InfoTemplate | None) -> bool:
     return not (info is None or info.n_campos != 1 or info.celula is None)
 
 
+def _erro(onde: str, chave: str, **valores) -> ErroRifas:
+    """Um erro que diz a que campo do formulario pertence, para a interface o assinalar."""
+    e = ErroRifas(chave, **valores)
+    e.onde = onde
+    return e
+
+
 def ler_margem(txt: str) -> int:
-    """Margem em mm: inteiro de 0 a 50, senao `int_invalido` (campo «Margem»)."""
+    """Margem em mm: inteiro de 0 a 50. Senao `int_invalido` (nao e um inteiro) ou `err_entre` (fora dos limites); `onde` = «margem»."""
     try:
         m = int(txt.strip())
-        if not 0 <= m <= MARGEM_MAX_MM:
-            raise ValueError
     except ValueError:
-        raise ErroRifas("int_invalido", campo=t("lay_margem"))
+        raise _erro("margem", "int_invalido", campo=t("lay_margem")) from None
+    if not 0 <= m <= MARGEM_MAX_MM:
+        raise _erro("margem", "err_entre", campo=t("lay_margem"), min=0, max=MARGEM_MAX_MM)
     return m
 
 
@@ -45,20 +52,20 @@ def escolher_folha(info: InfoTemplate, papel: str, margem_txt: str, porfolha_txt
     e, quando ha folga para isso, tambem entre cada rifa (a folga que sobraria para a margem vira espaco entre elas).
     Com `picotada` (um id de `picotadas.FORMATOS`) a folha e a desse formato, com o desvio em mm, e o papel, a margem, o numero por folha e as
     marcas nao contam (#505).
-    Levanta ErroRifas (int_invalido, err_rifa_grande, err_folha_varias, err_marcas, err_picotada, err_desvio)."""
+    Levanta ErroRifas (int_invalido, err_entre, err_minimo, err_rifa_grande, err_folha_varias, err_marcas, err_picotada, err_desvio)."""
     if picotada:
         return EscolhaFolha(picotadas.disposicao(info, picotada, picotadas.ler_desvio(desvio_x), picotadas.ler_desvio(desvio_y)), False)
     m = ler_margem(margem_txt)
     if marcas and m < MARGEM_MIN_MARCAS_MM:
-        raise ErroRifas("err_marcas", min=MARGEM_MIN_MARCAS_MM)
+        raise _erro("margem", "err_marcas", min=MARGEM_MIN_MARCAS_MM)
     base = disposicao_da_folha(info, papel, m)
     txt = porfolha_txt.strip()
     try:
         pedido = base.maximo if not txt else int(txt)
-        if pedido < 1:
-            raise ValueError
     except ValueError:
-        raise ErroRifas("int_invalido", campo=t("lay_por_folha"))
+        raise _erro("porfolha", "int_invalido", campo=t("lay_por_folha")) from None
+    if pedido < 1:
+        raise _erro("porfolha", "err_minimo", campo=t("lay_por_folha"), min=1)
     disp = disposicao_da_folha(info, papel, m, pedido, espacos=marcas)
     return EscolhaFolha(replace(disp, marcas=marcas), pedido > base.maximo)
 

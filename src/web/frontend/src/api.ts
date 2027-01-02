@@ -175,6 +175,8 @@ export interface FolhaInfo {
   erro: boolean;
   n: number;
   maximo: number;
+  /** o campo a corrigir («margem» ou «porfolha»), quando `erro` */
+  campo?: string;
 }
 export interface Calculo {
   folha: FolhaInfo | null;

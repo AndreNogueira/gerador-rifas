@@ -140,6 +140,7 @@ class FolhaInfo(BaseModel):
     aviso: bool = False
     erro: bool = False
     n: int = 0                     # rifas por folha escolhidas
+    campo: str = ""                # o campo a corrigir («margem» ou «porfolha»), quando `erro`
     maximo: int = 0
 
 

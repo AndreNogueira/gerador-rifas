@@ -295,7 +295,7 @@ def calcular(info, c: Campos, lg: str, linhas: int = 0) -> Calculo:
                 texto, aviso = escolha_folha.texto_da_folha(disp, esc.acima)
                 folha = FolhaInfo(texto=texto, aviso=aviso, n=disp.n, maximo=disp.maximo)
             except core.ErroRifas as e:
-                folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True)
+                folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True, campo=getattr(e, "onde", "") or "")
         try:
             tr_, campo = trabalho_dos_campos(c), ""
             com_qr = c.qr == "1" and info is not None and escolha_folha.tem_folha(info)

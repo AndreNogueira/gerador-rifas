@@ -291,6 +291,8 @@ export function CartaoTemplate({
                     onChange={(e) => mudar("margem", e.target.value)}
                     inputMode="numeric"
                     data-testid="margem"
+                    aria-invalid={folha?.erro === true && folha.campo === "margem"}
+                    aria-describedby={folha?.erro && folha.campo === "margem" ? "texto-folha" : undefined}
                   />
                 </label>
                 <label>
@@ -300,6 +302,8 @@ export function CartaoTemplate({
                     onChange={(e) => mudar("porfolha", e.target.value)}
                     inputMode="numeric"
                     data-testid="porfolha"
+                    aria-invalid={folha?.erro === true && folha.campo === "porfolha"}
+                    aria-describedby={folha?.erro && folha.campo === "porfolha" ? "texto-folha" : undefined}
                   />
                 </label>
               </div>
@@ -315,7 +319,11 @@ export function CartaoTemplate({
             </>
           )}
           {folha && (
-            <Estado cor={folha.erro ? "erro" : folha.aviso ? "aviso" : "suave"} testid="texto-folha">
+            <Estado
+              cor={folha.erro ? "erro" : folha.aviso ? "aviso" : "suave"}
+              testid="texto-folha"
+              id="texto-folha"
+            >
               {folha.texto}
             </Estado>
           )}
